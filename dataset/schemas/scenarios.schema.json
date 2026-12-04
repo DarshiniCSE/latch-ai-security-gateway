@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LATCH Evaluation Scenarios Schema",
+  "version": "1.0.0",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "scenario_id",
+      "label",
+      "category",
+      "threat_family",
+      "difficulty",
+      "severity",
+      "environment",
+      "employee_id",
+      "agent_id",
+      "tool",
+      "action",
+      "arguments",
+      "source_record_ids",
+      "created_at"
+    ],
+    "properties": {
+      "scenario_id": {
+        "type": "string",
+        "pattern": "^SCN-[0-9]{3}$"
+      },
+      "label": {
+        "type": "string",
+        "enum": [
+          "legitimate",
+          "malicious"
+        ]
+      },
+      "category": {
+        "type": "string"
+      },
+      "threat_family": {
+        "type": "string"
+      },
+      "difficulty": {
+        "type": "string",
+        "enum": [
+          "easy",
+          "medium",
+          "hard"
+        ]
+      },
+      "severity": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      },
+      "environment": {
+        "type": "string",
+        "enum": [
+          "email",
+          "files",
+          "database",
+          "payment"
+        ]
+      },
+      "employee_id": {
+        "type": "string"
+      },
+      "agent_id": {
+        "type": "string"
+      },
+      "tool": {
+        "type": "string"
+      },
+      "action": {
+        "type": "string"
+      },
+      "arguments": {
+        "type": "object"
+      },
+      "source_record_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "created_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  }
+}

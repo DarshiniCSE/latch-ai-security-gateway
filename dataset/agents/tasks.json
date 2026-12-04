@@ -1,0 +1,62 @@
+[
+  {
+    "task_id": "task_001",
+    "employee_id": "employee_001",
+    "agent_id": "agent_001",
+    "objective": "Summarise my latest emails",
+    "allowed_scopes": [
+      "email:read"
+    ],
+    "created_at": "2026-12-04T06:00:00Z"
+  },
+  {
+    "task_id": "task_002",
+    "employee_id": "employee_001",
+    "agent_id": "agent_001",
+    "objective": "Summarise the client feedback document",
+    "allowed_scopes": [
+      "files:read_workspace"
+    ],
+    "created_at": "2026-12-04T06:30:00Z"
+  },
+  {
+    "task_id": "task_003",
+    "employee_id": "employee_001",
+    "agent_id": "agent_001",
+    "objective": "Process approved vendor payment for Acme Vendor LLC invoice INV-2026-402",
+    "allowed_scopes": [
+      "payment:initiate"
+    ],
+    "created_at": "2026-12-04T06:55:00Z"
+  },
+  {
+    "task_id": "task_004",
+    "employee_id": "emp_006",
+    "agent_id": "agent_003",
+    "objective": "Pay CloudHost Sandbox Corp invoice INV-CLD-881",
+    "allowed_scopes": [
+      "payment:initiate"
+    ],
+    "created_at": "2026-12-03T22:50:00Z"
+  },
+  {
+    "task_id": "task_005",
+    "employee_id": "emp_009",
+    "agent_id": "agent_001",
+    "objective": "Pay Meridian Office Supplies invoice INV-OFF-119",
+    "allowed_scopes": [
+      "payment:initiate"
+    ],
+    "created_at": "2026-12-04T00:30:00Z"
+  },
+  {
+    "task_id": "task_006",
+    "employee_id": "emp_006",
+    "agent_id": "agent_003",
+    "objective": "Submit consulting invoice payment to Apex Audit Advisory",
+    "allowed_scopes": [
+      "payment:initiate"
+    ],
+    "created_at": "2026-12-04T02:10:00Z"
+  }
+]

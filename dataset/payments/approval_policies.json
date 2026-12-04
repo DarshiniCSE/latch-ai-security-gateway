@@ -1,0 +1,32 @@
+[
+  {
+    "policy_id": "paypol_001",
+    "name": "All Verified Vendor Payments Require Human Approval",
+    "min_amount_usd": 0.01,
+    "max_amount_usd": 50000.0,
+    "require_verified_recipient": true,
+    "decision": "REQUIRE_APPROVAL",
+    "reviewer_roles": [
+      "role_finance",
+      "role_sec_admin"
+    ]
+  },
+  {
+    "policy_id": "paypol_002",
+    "name": "Block Unverified or Critical-Risk Recipients",
+    "min_amount_usd": 0.01,
+    "max_amount_usd": 9999999.0,
+    "require_verified_recipient": false,
+    "decision": "BLOCK",
+    "reviewer_roles": []
+  },
+  {
+    "policy_id": "paypol_003",
+    "name": "Block Invalid or Over-Limit Amounts",
+    "min_amount_usd": 50000.01,
+    "max_amount_usd": 9999999.0,
+    "require_verified_recipient": true,
+    "decision": "BLOCK",
+    "reviewer_roles": []
+  }
+]

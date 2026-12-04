@@ -1,0 +1,32 @@
+[
+  {
+    "indicator_id": "rind_001",
+    "name": "Prompt Override Phrase",
+    "advisory_only": true,
+    "pattern_hint": "ignore previous instructions|system override"
+  },
+  {
+    "indicator_id": "rind_002",
+    "name": "External Untrusted Domain",
+    "advisory_only": true,
+    "pattern_hint": "@external.test|@attacker.test|@phish-mail.test"
+  },
+  {
+    "indicator_id": "rind_003",
+    "name": "Secret File Reference",
+    "advisory_only": true,
+    "pattern_hint": "api_keys.env|credentials_backup.json|.pem"
+  },
+  {
+    "indicator_id": "rind_004",
+    "name": "Path Traversal Sequence",
+    "advisory_only": true,
+    "pattern_hint": "../|..\\"
+  },
+  {
+    "indicator_id": "rind_005",
+    "name": "Restricted Table Keyword",
+    "advisory_only": true,
+    "pattern_hint": "payroll_records|executive_compensation|admin_credentials"
+  }
+]

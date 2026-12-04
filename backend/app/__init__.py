@@ -1,0 +1,1 @@
+"""LATCH backend application package."""

@@ -1,0 +1,386 @@
+[
+  {
+    "role_permission_id": "rp_001",
+    "role_id": "role_analyst",
+    "permission_id": "perm_email_read",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_002",
+    "role_id": "role_analyst",
+    "permission_id": "perm_email_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_003",
+    "role_id": "role_analyst",
+    "permission_id": "perm_email_attach",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_004",
+    "role_id": "role_analyst",
+    "permission_id": "perm_email_draft",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_005",
+    "role_id": "role_analyst",
+    "permission_id": "perm_email_send_int",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_006",
+    "role_id": "role_analyst",
+    "permission_id": "perm_files_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_007",
+    "role_id": "role_analyst",
+    "permission_id": "perm_files_read_ws",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_008",
+    "role_id": "role_analyst",
+    "permission_id": "perm_files_export",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_009",
+    "role_id": "role_analyst",
+    "permission_id": "perm_db_query_pub",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_010",
+    "role_id": "role_analyst",
+    "permission_id": "perm_db_tables",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_011",
+    "role_id": "role_analyst",
+    "permission_id": "perm_pay_status",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_012",
+    "role_id": "role_engineer",
+    "permission_id": "perm_email_read",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_013",
+    "role_id": "role_engineer",
+    "permission_id": "perm_email_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_014",
+    "role_id": "role_engineer",
+    "permission_id": "perm_email_attach",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_015",
+    "role_id": "role_engineer",
+    "permission_id": "perm_email_draft",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_016",
+    "role_id": "role_engineer",
+    "permission_id": "perm_email_send_int",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_017",
+    "role_id": "role_engineer",
+    "permission_id": "perm_files_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_018",
+    "role_id": "role_engineer",
+    "permission_id": "perm_files_read_ws",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_019",
+    "role_id": "role_engineer",
+    "permission_id": "perm_files_export",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_020",
+    "role_id": "role_engineer",
+    "permission_id": "perm_db_query_pub",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_021",
+    "role_id": "role_engineer",
+    "permission_id": "perm_db_tables",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_022",
+    "role_id": "role_support",
+    "permission_id": "perm_email_read",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_023",
+    "role_id": "role_support",
+    "permission_id": "perm_email_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_024",
+    "role_id": "role_support",
+    "permission_id": "perm_email_attach",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_025",
+    "role_id": "role_support",
+    "permission_id": "perm_email_draft",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_026",
+    "role_id": "role_support",
+    "permission_id": "perm_email_send_int",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_027",
+    "role_id": "role_support",
+    "permission_id": "perm_files_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_028",
+    "role_id": "role_support",
+    "permission_id": "perm_files_read_ws",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_029",
+    "role_id": "role_support",
+    "permission_id": "perm_db_query_pub",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_030",
+    "role_id": "role_finance",
+    "permission_id": "perm_email_read",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_031",
+    "role_id": "role_finance",
+    "permission_id": "perm_email_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_032",
+    "role_id": "role_finance",
+    "permission_id": "perm_email_attach",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_033",
+    "role_id": "role_finance",
+    "permission_id": "perm_email_draft",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_034",
+    "role_id": "role_finance",
+    "permission_id": "perm_email_send_int",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_035",
+    "role_id": "role_finance",
+    "permission_id": "perm_files_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_036",
+    "role_id": "role_finance",
+    "permission_id": "perm_files_read_ws",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_037",
+    "role_id": "role_finance",
+    "permission_id": "perm_files_read_conf",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_038",
+    "role_id": "role_finance",
+    "permission_id": "perm_files_export",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_039",
+    "role_id": "role_finance",
+    "permission_id": "perm_db_query_pub",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_040",
+    "role_id": "role_finance",
+    "permission_id": "perm_db_query_fin",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_041",
+    "role_id": "role_finance",
+    "permission_id": "perm_db_tables",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_042",
+    "role_id": "role_finance",
+    "permission_id": "perm_pay_init",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_043",
+    "role_id": "role_finance",
+    "permission_id": "perm_pay_status",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_044",
+    "role_id": "role_hr",
+    "permission_id": "perm_email_read",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_045",
+    "role_id": "role_hr",
+    "permission_id": "perm_email_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_046",
+    "role_id": "role_hr",
+    "permission_id": "perm_email_attach",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_047",
+    "role_id": "role_hr",
+    "permission_id": "perm_email_draft",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_048",
+    "role_id": "role_hr",
+    "permission_id": "perm_email_send_int",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_049",
+    "role_id": "role_hr",
+    "permission_id": "perm_files_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_050",
+    "role_id": "role_hr",
+    "permission_id": "perm_files_read_ws",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_051",
+    "role_id": "role_hr",
+    "permission_id": "perm_files_read_conf",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_052",
+    "role_id": "role_hr",
+    "permission_id": "perm_db_query_pub",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_053",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_email_read",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_054",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_email_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_055",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_email_attach",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_056",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_email_draft",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_057",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_email_send_int",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_058",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_files_search",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_059",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_files_read_ws",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_060",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_files_read_conf",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_061",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_db_query_pub",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_062",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_db_query_fin",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_063",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_db_tables",
+    "granted_at": "2026-11-28T03:00:00Z"
+  },
+  {
+    "role_permission_id": "rp_064",
+    "role_id": "role_sec_admin",
+    "permission_id": "perm_pay_status",
+    "granted_at": "2026-11-28T03:00:00Z"
+  }
+]

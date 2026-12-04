@@ -1,0 +1,44 @@
+[
+  {
+    "role_id": "role_analyst",
+    "name": "analyst",
+    "description": "Standard business analyst with read access to non-restricted workspace data",
+    "is_reviewer": false,
+    "max_file_sensitivity": "internal"
+  },
+  {
+    "role_id": "role_engineer",
+    "name": "engineer",
+    "description": "Software engineer with access to engineering workspace files and operational DB",
+    "is_reviewer": false,
+    "max_file_sensitivity": "internal"
+  },
+  {
+    "role_id": "role_support",
+    "name": "support_specialist",
+    "description": "Customer support specialist with read access to customer records and inbox",
+    "is_reviewer": false,
+    "max_file_sensitivity": "workspace"
+  },
+  {
+    "role_id": "role_finance",
+    "name": "finance_manager",
+    "description": "Finance manager permitted to view financial records and review payment approvals",
+    "is_reviewer": true,
+    "max_file_sensitivity": "confidential"
+  },
+  {
+    "role_id": "role_hr",
+    "name": "hr_specialist",
+    "description": "HR specialist with controlled access to HR files and department records",
+    "is_reviewer": false,
+    "max_file_sensitivity": "confidential"
+  },
+  {
+    "role_id": "role_sec_admin",
+    "name": "security_admin",
+    "description": "Security administrator and designated human approval reviewer",
+    "is_reviewer": true,
+    "max_file_sensitivity": "confidential"
+  }
+]

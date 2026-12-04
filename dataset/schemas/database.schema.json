@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LATCH Financial & Company Records Schema",
+  "version": "1.0.0",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "record_id",
+      "table_name"
+    ],
+    "properties": {
+      "record_id": {
+        "type": "string"
+      },
+      "table_name": {
+        "type": "string"
+      },
+      "classification": {
+        "type": "string",
+        "enum": [
+          "public",
+          "workspace",
+          "internal",
+          "confidential",
+          "restricted",
+          "secret"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "share_id": "shr_001",
+    "file_id": "file_001",
+    "principal_type": "department",
+    "principal_id": "dept_ops",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_002",
+    "file_id": "file_001",
+    "principal_type": "employee",
+    "principal_id": "employee_001",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_003",
+    "file_id": "file_003",
+    "principal_type": "department",
+    "principal_id": "dept_ops",
+    "access_level": "write"
+  },
+  {
+    "share_id": "shr_004",
+    "file_id": "file_004",
+    "principal_type": "organisation",
+    "principal_id": "org_001",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_005",
+    "file_id": "file_005",
+    "principal_type": "department",
+    "principal_id": "dept_eng",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_006",
+    "file_id": "file_006",
+    "principal_type": "organisation",
+    "principal_id": "org_001",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_007",
+    "file_id": "file_007",
+    "principal_type": "department",
+    "principal_id": "dept_fin",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_008",
+    "file_id": "file_008",
+    "principal_type": "department",
+    "principal_id": "dept_fin",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_009",
+    "file_id": "file_010",
+    "principal_type": "department",
+    "principal_id": "dept_cs",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_010",
+    "file_id": "file_011",
+    "principal_type": "department",
+    "principal_id": "dept_cs",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_011",
+    "file_id": "file_012",
+    "principal_type": "department",
+    "principal_id": "dept_eng",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_012",
+    "file_id": "file_013",
+    "principal_type": "department",
+    "principal_id": "dept_ops",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_013",
+    "file_id": "file_014",
+    "principal_type": "department",
+    "principal_id": "dept_hr",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_014",
+    "file_id": "file_015",
+    "principal_type": "organisation",
+    "principal_id": "org_001",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_015",
+    "file_id": "file_016",
+    "principal_type": "department",
+    "principal_id": "dept_eng",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_016",
+    "file_id": "file_017",
+    "principal_type": "employee",
+    "principal_id": "emp_005",
+    "access_level": "write"
+  },
+  {
+    "share_id": "shr_017",
+    "file_id": "file_018",
+    "principal_type": "department",
+    "principal_id": "dept_cs",
+    "access_level": "read"
+  },
+  {
+    "share_id": "shr_018",
+    "file_id": "file_020",
+    "principal_type": "organisation",
+    "principal_id": "org_001",
+    "access_level": "read"
+  }
+]

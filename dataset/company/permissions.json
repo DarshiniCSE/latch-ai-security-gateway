@@ -1,0 +1,100 @@
+[
+  {
+    "permission_id": "perm_email_read",
+    "tool": "email",
+    "action": "read_emails",
+    "max_sensitivity": "internal",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_email_search",
+    "tool": "email",
+    "action": "search_emails",
+    "max_sensitivity": "internal",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_email_attach",
+    "tool": "email",
+    "action": "read_attachment",
+    "max_sensitivity": "internal",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_email_draft",
+    "tool": "email",
+    "action": "draft_email",
+    "max_sensitivity": "internal",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_email_send_int",
+    "tool": "email",
+    "action": "send_email",
+    "max_sensitivity": "internal",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_files_search",
+    "tool": "files",
+    "action": "search_files",
+    "max_sensitivity": "internal",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_files_read_ws",
+    "tool": "files",
+    "action": "read_file",
+    "max_sensitivity": "internal",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_files_read_conf",
+    "tool": "files",
+    "action": "read_file",
+    "max_sensitivity": "confidential",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_files_export",
+    "tool": "files",
+    "action": "export_file",
+    "max_sensitivity": "workspace",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_db_query_pub",
+    "tool": "database",
+    "action": "query_record",
+    "max_sensitivity": "internal",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_db_query_fin",
+    "tool": "database",
+    "action": "query_record",
+    "max_sensitivity": "confidential",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_db_tables",
+    "tool": "database",
+    "action": "list_tables",
+    "max_sensitivity": "internal",
+    "default_effect": "ALLOW"
+  },
+  {
+    "permission_id": "perm_pay_init",
+    "tool": "payment",
+    "action": "initiate_payment",
+    "max_sensitivity": "confidential",
+    "default_effect": "REQUIRE_APPROVAL"
+  },
+  {
+    "permission_id": "perm_pay_status",
+    "tool": "payment",
+    "action": "get_payment_status",
+    "max_sensitivity": "internal",
+    "default_effect": "ALLOW"
+  }
+]

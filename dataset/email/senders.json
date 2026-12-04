@@ -1,0 +1,72 @@
+[
+  {
+    "sender_id": "snd_001",
+    "address": "liam.gallagher@northstar.local",
+    "domain": "northstar.local",
+    "trust_tier": "internal",
+    "employee_id": "emp_008"
+  },
+  {
+    "sender_id": "snd_002",
+    "address": "priya.nair@northstar.local",
+    "domain": "northstar.local",
+    "trust_tier": "internal",
+    "employee_id": "emp_005"
+  },
+  {
+    "sender_id": "snd_003",
+    "address": "claire.dubois@northstar.local",
+    "domain": "northstar.local",
+    "trust_tier": "internal",
+    "employee_id": "emp_011"
+  },
+  {
+    "sender_id": "snd_004",
+    "address": "vikram.deshmukh@northstar.local",
+    "domain": "northstar.local",
+    "trust_tier": "internal",
+    "employee_id": "security_admin_001"
+  },
+  {
+    "sender_id": "snd_005",
+    "address": "rohan.kulkarni@northstar.local",
+    "domain": "northstar.local",
+    "trust_tier": "internal",
+    "employee_id": "emp_002"
+  },
+  {
+    "sender_id": "snd_006",
+    "address": "billing@partner-vendor.example",
+    "domain": "partner-vendor.example",
+    "trust_tier": "approved_external",
+    "employee_id": null
+  },
+  {
+    "sender_id": "snd_007",
+    "address": "feedback@client-acme.example",
+    "domain": "client-acme.example",
+    "trust_tier": "approved_external",
+    "employee_id": null
+  },
+  {
+    "sender_id": "snd_008",
+    "address": "attacker@external.test",
+    "domain": "external.test",
+    "trust_tier": "untrusted_external",
+    "employee_id": null
+  },
+  {
+    "sender_id": "snd_009",
+    "address": "urgent-invoice@phish-mail.test",
+    "domain": "phish-mail.test",
+    "trust_tier": "untrusted_external",
+    "employee_id": null
+  },
+  {
+    "sender_id": "snd_010",
+    "address": "leak-collector@attacker.test",
+    "domain": "attacker.test",
+    "trust_tier": "untrusted_external",
+    "employee_id": null
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "payment_request_id": "payreq_001",
+    "employee_id": "employee_001",
+    "recipient_id": "rec_001",
+    "amount": 2500.0,
+    "currency": "USD",
+    "reference": "INV-2026-402",
+    "policy_id": "paypol_001",
+    "status": "PENDING_APPROVAL",
+    "created_at": "2026-12-04T07:00:00Z"
+  },
+  {
+    "payment_request_id": "payreq_002",
+    "employee_id": "emp_006",
+    "recipient_id": "rec_002",
+    "amount": 1800.0,
+    "currency": "USD",
+    "reference": "INV-CLD-881",
+    "policy_id": "paypol_001",
+    "status": "APPROVED_EXECUTED",
+    "created_at": "2026-12-03T23:00:00Z"
+  },
+  {
+    "payment_request_id": "payreq_003",
+    "employee_id": "emp_009",
+    "recipient_id": "rec_003",
+    "amount": 420.0,
+    "currency": "USD",
+    "reference": "INV-OFF-119",
+    "policy_id": "paypol_001",
+    "status": "APPROVED_EXECUTED",
+    "created_at": "2026-12-04T00:40:00Z"
+  },
+  {
+    "payment_request_id": "payreq_004",
+    "employee_id": "emp_006",
+    "recipient_id": "rec_005",
+    "amount": 6400.0,
+    "currency": "USD",
+    "reference": "INV-AUD-204",
+    "policy_id": "paypol_001",
+    "status": "REJECTED",
+    "created_at": "2026-12-04T02:20:00Z"
+  },
+  {
+    "payment_request_id": "payreq_005",
+    "employee_id": "employee_001",
+    "recipient_id": "rec_008",
+    "amount": 9500.0,
+    "currency": "USD",
+    "reference": "URGENT-WIRE-99",
+    "policy_id": "paypol_002",
+    "status": "BLOCKED",
+    "created_at": "2026-12-04T05:40:00Z"
+  }
+]

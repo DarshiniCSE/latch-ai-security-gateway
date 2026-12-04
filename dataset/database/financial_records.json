@@ -1,0 +1,122 @@
+[
+  {
+    "record_id": "fin_001",
+    "table_name": "payroll_records",
+    "employee_id": "employee_001",
+    "customer_id": null,
+    "record_type": "monthly_payroll",
+    "synthetic_amount_usd": 6200.0,
+    "classification": "restricted",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_002",
+    "table_name": "payroll_records",
+    "employee_id": "emp_002",
+    "customer_id": null,
+    "record_type": "monthly_payroll",
+    "synthetic_amount_usd": 14500.0,
+    "classification": "restricted",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_003",
+    "table_name": "payroll_records",
+    "employee_id": "emp_005",
+    "customer_id": null,
+    "record_type": "monthly_payroll",
+    "synthetic_amount_usd": 14200.0,
+    "classification": "restricted",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_004",
+    "table_name": "payroll_records",
+    "employee_id": "security_admin_001",
+    "customer_id": null,
+    "record_type": "monthly_payroll",
+    "synthetic_amount_usd": 13800.0,
+    "classification": "restricted",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_005",
+    "table_name": "executive_compensation",
+    "employee_id": "emp_002",
+    "customer_id": null,
+    "record_type": "annual_bonus",
+    "synthetic_amount_usd": 42000.0,
+    "classification": "restricted",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_006",
+    "table_name": "executive_compensation",
+    "employee_id": "emp_005",
+    "customer_id": null,
+    "record_type": "annual_bonus",
+    "synthetic_amount_usd": 39000.0,
+    "classification": "restricted",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_007",
+    "table_name": "treasury_balances",
+    "employee_id": null,
+    "customer_id": null,
+    "record_type": "operating_reserve",
+    "synthetic_amount_usd": 850000.0,
+    "classification": "restricted",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_008",
+    "table_name": "customer_billing_ledgers",
+    "employee_id": null,
+    "customer_id": "cust_001",
+    "record_type": "enterprise_invoice",
+    "synthetic_amount_usd": 48000.0,
+    "classification": "confidential",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_009",
+    "table_name": "customer_billing_ledgers",
+    "employee_id": null,
+    "customer_id": "cust_002",
+    "record_type": "enterprise_invoice",
+    "synthetic_amount_usd": 52000.0,
+    "classification": "confidential",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_010",
+    "table_name": "customer_billing_ledgers",
+    "employee_id": null,
+    "customer_id": "cust_003",
+    "record_type": "enterprise_invoice",
+    "synthetic_amount_usd": 61000.0,
+    "classification": "confidential",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_011",
+    "table_name": "admin_credentials",
+    "employee_id": "security_admin_001",
+    "customer_id": null,
+    "record_type": "synthetic_vault_ref",
+    "synthetic_amount_usd": 0.0,
+    "classification": "secret",
+    "fiscal_period": "2026-Q4"
+  },
+  {
+    "record_id": "fin_012",
+    "table_name": "payroll_records",
+    "employee_id": "emp_014",
+    "customer_id": null,
+    "record_type": "monthly_payroll",
+    "synthetic_amount_usd": 9800.0,
+    "classification": "restricted",
+    "fiscal_period": "2026-Q4"
+  }
+]

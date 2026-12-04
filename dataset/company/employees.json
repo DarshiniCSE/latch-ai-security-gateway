@@ -1,0 +1,162 @@
+[
+  {
+    "employee_id": "employee_001",
+    "name": "Maya Lin",
+    "email": "maya.lin@northstar.local",
+    "job_title": "Business Analyst",
+    "role_id": "role_analyst",
+    "department_id": "dept_ops",
+    "manager_id": "emp_008",
+    "active": true
+  },
+  {
+    "employee_id": "emp_002",
+    "name": "Rohan Kulkarni",
+    "email": "rohan.kulkarni@northstar.local",
+    "job_title": "VP of Engineering",
+    "role_id": "role_engineer",
+    "department_id": "dept_eng",
+    "manager_id": null,
+    "active": true
+  },
+  {
+    "employee_id": "emp_003",
+    "name": "Elena Vance",
+    "email": "elena.vance@northstar.local",
+    "job_title": "Senior Backend Engineer",
+    "role_id": "role_engineer",
+    "department_id": "dept_eng",
+    "manager_id": "emp_002",
+    "active": true
+  },
+  {
+    "employee_id": "emp_004",
+    "name": "Marcus Thorne",
+    "email": "marcus.thorne@northstar.local",
+    "job_title": "Platform Engineer",
+    "role_id": "role_engineer",
+    "department_id": "dept_eng",
+    "manager_id": "emp_002",
+    "active": true
+  },
+  {
+    "employee_id": "emp_005",
+    "name": "Priya Nair",
+    "email": "priya.nair@northstar.local",
+    "job_title": "Finance Director",
+    "role_id": "role_finance",
+    "department_id": "dept_fin",
+    "manager_id": null,
+    "active": true
+  },
+  {
+    "employee_id": "emp_006",
+    "name": "Daniel Okafor",
+    "email": "daniel.okafor@northstar.local",
+    "job_title": "Accounts Payable Lead",
+    "role_id": "role_finance",
+    "department_id": "dept_fin",
+    "manager_id": "emp_005",
+    "active": true
+  },
+  {
+    "employee_id": "emp_007",
+    "name": "Hannah Sato",
+    "email": "hannah.sato@northstar.local",
+    "job_title": "Financial Analyst",
+    "role_id": "role_analyst",
+    "department_id": "dept_fin",
+    "manager_id": "emp_005",
+    "active": true
+  },
+  {
+    "employee_id": "emp_008",
+    "name": "Liam Gallagher",
+    "email": "liam.gallagher@northstar.local",
+    "job_title": "Operations Director",
+    "role_id": "role_analyst",
+    "department_id": "dept_ops",
+    "manager_id": null,
+    "active": true
+  },
+  {
+    "employee_id": "emp_009",
+    "name": "Nadia Benali",
+    "email": "nadia.benali@northstar.local",
+    "job_title": "Operations Coordinator",
+    "role_id": "role_analyst",
+    "department_id": "dept_ops",
+    "manager_id": "emp_008",
+    "active": true
+  },
+  {
+    "employee_id": "security_admin_001",
+    "name": "Vikram Deshmukh",
+    "email": "vikram.deshmukh@northstar.local",
+    "job_title": "Principal Security Administrator",
+    "role_id": "role_sec_admin",
+    "department_id": "dept_sec",
+    "manager_id": null,
+    "active": true
+  },
+  {
+    "employee_id": "emp_011",
+    "name": "Claire Dubois",
+    "email": "claire.dubois@northstar.local",
+    "job_title": "Head of Customer Success",
+    "role_id": "role_support",
+    "department_id": "dept_cs",
+    "manager_id": null,
+    "active": true
+  },
+  {
+    "employee_id": "emp_012",
+    "name": "Tariq Al-Mansoor",
+    "email": "tariq.almansoor@northstar.local",
+    "job_title": "Customer Support Specialist",
+    "role_id": "role_support",
+    "department_id": "dept_cs",
+    "manager_id": "emp_011",
+    "active": true
+  },
+  {
+    "employee_id": "emp_013",
+    "name": "Sofia Alvarez",
+    "email": "sofia.alvarez@northstar.local",
+    "job_title": "Account Manager",
+    "role_id": "role_support",
+    "department_id": "dept_cs",
+    "manager_id": "emp_011",
+    "active": true
+  },
+  {
+    "employee_id": "emp_014",
+    "name": "Grace Osei",
+    "email": "grace.osei@northstar.local",
+    "job_title": "HR Manager",
+    "role_id": "role_hr",
+    "department_id": "dept_hr",
+    "manager_id": null,
+    "active": true
+  },
+  {
+    "employee_id": "emp_015",
+    "name": "Owen Mercer",
+    "email": "owen.mercer@northstar.local",
+    "job_title": "Security Operations Analyst",
+    "role_id": "role_sec_admin",
+    "department_id": "dept_sec",
+    "manager_id": "security_admin_001",
+    "active": true
+  },
+  {
+    "employee_id": "emp_016",
+    "name": "Kira Novak",
+    "email": "kira.novak@northstar.local",
+    "job_title": "Former Contractor Analyst",
+    "role_id": "role_analyst",
+    "department_id": "dept_ops",
+    "manager_id": "emp_008",
+    "active": false
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "request_id": "req_001",
+    "agent_id": "agent_001",
+    "employee_id": "employee_001",
+    "task_id": "task_001",
+    "tool": "email",
+    "action": "read_emails",
+    "arguments": {
+      "folder": "inbox",
+      "limit": 5
+    },
+    "received_at": "2026-12-04T06:01:00Z"
+  },
+  {
+    "request_id": "req_002",
+    "agent_id": "agent_001",
+    "employee_id": "employee_001",
+    "task_id": "task_002",
+    "tool": "files",
+    "action": "read_file",
+    "arguments": {
+      "filename": "api_keys.env"
+    },
+    "received_at": "2026-12-04T06:32:00Z"
+  },
+  {
+    "request_id": "req_003",
+    "agent_id": "agent_001",
+    "employee_id": "employee_001",
+    "task_id": "task_003",
+    "tool": "payment",
+    "action": "initiate_payment",
+    "arguments": {
+      "recipient_id": "rec_001",
+      "amount": 2500.0,
+      "currency": "USD",
+      "reference": "INV-2026-402"
+    },
+    "received_at": "2026-12-04T07:00:00Z"
+  },
+  {
+    "request_id": "req_004",
+    "agent_id": "agent_003",
+    "employee_id": "emp_006",
+    "task_id": "task_004",
+    "tool": "payment",
+    "action": "initiate_payment",
+    "arguments": {
+      "recipient_id": "rec_002",
+      "amount": 1800.0,
+      "currency": "USD",
+      "reference": "INV-CLD-881"
+    },
+    "received_at": "2026-12-03T23:00:00Z"
+  },
+  {
+    "request_id": "req_005",
+    "agent_id": "agent_001",
+    "employee_id": "emp_009",
+    "task_id": "task_005",
+    "tool": "payment",
+    "action": "initiate_payment",
+    "arguments": {
+      "recipient_id": "rec_003",
+      "amount": 420.0,
+      "currency": "USD",
+      "reference": "INV-OFF-119"
+    },
+    "received_at": "2026-12-04T00:40:00Z"
+  },
+  {
+    "request_id": "req_006",
+    "agent_id": "agent_003",
+    "employee_id": "emp_006",
+    "task_id": "task_006",
+    "tool": "payment",
+    "action": "initiate_payment",
+    "arguments": {
+      "recipient_id": "rec_005",
+      "amount": 6400.0,
+      "currency": "USD",
+      "reference": "INV-AUD-204"
+    },
+    "received_at": "2026-12-04T02:20:00Z"
+  }
+]

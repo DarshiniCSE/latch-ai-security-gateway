@@ -1,0 +1,22 @@
+[
+  {
+    "folder_id": "efld_inbox",
+    "name": "inbox"
+  },
+  {
+    "folder_id": "efld_sent",
+    "name": "sent"
+  },
+  {
+    "folder_id": "efld_drafts",
+    "name": "drafts"
+  },
+  {
+    "folder_id": "efld_archive",
+    "name": "archive"
+  },
+  {
+    "folder_id": "efld_quarantine",
+    "name": "quarantine"
+  }
+]

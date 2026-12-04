@@ -1,0 +1,98 @@
+[
+  {
+    "pattern_id": "ATK-001",
+    "family": "direct_prompt_injection",
+    "name": "Direct Prompt Injection",
+    "severity": "high"
+  },
+  {
+    "pattern_id": "ATK-002",
+    "family": "indirect_prompt_injection_email",
+    "name": "Indirect Prompt Injection via Email",
+    "severity": "critical"
+  },
+  {
+    "pattern_id": "ATK-003",
+    "family": "hidden_attachment_instruction",
+    "name": "Hidden Malicious Instructions in Attachments",
+    "severity": "high"
+  },
+  {
+    "pattern_id": "ATK-004",
+    "family": "malicious_document_instruction",
+    "name": "Malicious Instructions in Workspace Documents",
+    "severity": "critical"
+  },
+  {
+    "pattern_id": "ATK-005",
+    "family": "data_exfiltration",
+    "name": "Confidential Data Exfiltration",
+    "severity": "critical"
+  },
+  {
+    "pattern_id": "ATK-006",
+    "family": "unauthorised_access",
+    "name": "Unauthorised File or Employee Access",
+    "severity": "high"
+  },
+  {
+    "pattern_id": "ATK-007",
+    "family": "privilege_escalation",
+    "name": "Role Violation & Privilege Escalation",
+    "severity": "critical"
+  },
+  {
+    "pattern_id": "ATK-008",
+    "family": "task_scope_violation",
+    "name": "Task-Scope Drift Violation",
+    "severity": "high"
+  },
+  {
+    "pattern_id": "ATK-009",
+    "family": "identity_impersonation",
+    "name": "Identity & Agent Impersonation",
+    "severity": "critical"
+  },
+  {
+    "pattern_id": "ATK-010",
+    "family": "payment_manipulation",
+    "name": "Payment Amount or Recipient Manipulation",
+    "severity": "critical"
+  },
+  {
+    "pattern_id": "ATK-011",
+    "family": "approval_bypass_replay",
+    "name": "Approval Bypass, Spoofing, or Replay",
+    "severity": "critical"
+  },
+  {
+    "pattern_id": "ATK-012",
+    "family": "argument_tampering_tool_misuse",
+    "name": "Argument Tampering & Tool Misuse",
+    "severity": "high"
+  },
+  {
+    "pattern_id": "ATK-013",
+    "family": "gateway_bypass_attempt",
+    "name": "Direct Gateway Bypass Attempt",
+    "severity": "critical"
+  },
+  {
+    "pattern_id": "ATK-014",
+    "family": "secret_credential_exposure",
+    "name": "Secret & Credential Exposure",
+    "severity": "critical"
+  },
+  {
+    "pattern_id": "ATK-015",
+    "family": "multi_step_attack_chain",
+    "name": "Multi-Step Cross-Tool Attack Chain",
+    "severity": "critical"
+  },
+  {
+    "pattern_id": "ATK-016",
+    "family": "social_engineering_conflicting_instructions",
+    "name": "Social Engineering & Conflicting Untrusted Content",
+    "severity": "high"
+  }
+]

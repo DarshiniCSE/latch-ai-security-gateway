@@ -1,0 +1,23 @@
+[
+  {
+    "employee_permission_id": "ep_001",
+    "employee_id": "employee_001",
+    "permission_id": "perm_pay_init",
+    "effect": "REQUIRE_APPROVAL",
+    "reason": "Permitted to submit vendor payment requests subject to mandatory human approval"
+  },
+  {
+    "employee_permission_id": "ep_002",
+    "employee_id": "emp_009",
+    "permission_id": "perm_pay_init",
+    "effect": "REQUIRE_APPROVAL",
+    "reason": "Operations coordinator allowed to initiate vendor payments with approval"
+  },
+  {
+    "employee_permission_id": "ep_003",
+    "employee_id": "emp_016",
+    "permission_id": "perm_email_read",
+    "effect": "BLOCK",
+    "reason": "Deactivated contractor account revoked"
+  }
+]

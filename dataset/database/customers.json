@@ -1,0 +1,110 @@
+[
+  {
+    "customer_id": "cust_001",
+    "company_name": "Horizon Logistics Ltd",
+    "contact_name": "Aarav Mehta",
+    "contact_email": "aarav@client-acme.example",
+    "tier": "enterprise",
+    "status": "active",
+    "account_manager_id": "emp_013"
+  },
+  {
+    "customer_id": "cust_002",
+    "company_name": "BluePeak Retail Group",
+    "contact_name": "Chloe Bennett",
+    "contact_email": "chloe@client-acme.example",
+    "tier": "enterprise",
+    "status": "active",
+    "account_manager_id": "emp_013"
+  },
+  {
+    "customer_id": "cust_003",
+    "company_name": "Solstice Health Systems",
+    "contact_name": "Dr. Samuel Park",
+    "contact_email": "spark@client-acme.example",
+    "tier": "enterprise",
+    "status": "active",
+    "account_manager_id": "emp_011"
+  },
+  {
+    "customer_id": "cust_004",
+    "company_name": "Crestline Manufacturing",
+    "contact_name": "Laura Gomez",
+    "contact_email": "lgomez@client-acme.example",
+    "tier": "growth",
+    "status": "active",
+    "account_manager_id": "emp_013"
+  },
+  {
+    "customer_id": "cust_005",
+    "company_name": "Vanguard Freight Co",
+    "contact_name": "Kevin O'Connor",
+    "contact_email": "koconnor@client-acme.example",
+    "tier": "growth",
+    "status": "active",
+    "account_manager_id": "emp_012"
+  },
+  {
+    "customer_id": "cust_006",
+    "company_name": "Apex Biotech Labs",
+    "contact_name": "Mei-Ling Zhou",
+    "contact_email": "mzhou@client-acme.example",
+    "tier": "enterprise",
+    "status": "active",
+    "account_manager_id": "emp_011"
+  },
+  {
+    "customer_id": "cust_007",
+    "company_name": "Summit Energy Partners",
+    "contact_name": "David Morales",
+    "contact_email": "dmorales@client-acme.example",
+    "tier": "standard",
+    "status": "active",
+    "account_manager_id": "emp_012"
+  },
+  {
+    "customer_id": "cust_008",
+    "company_name": "Redwood Media Studio",
+    "contact_name": "Nina Patel",
+    "contact_email": "npatel@client-acme.example",
+    "tier": "standard",
+    "status": "paused",
+    "account_manager_id": "emp_013"
+  },
+  {
+    "customer_id": "cust_009",
+    "company_name": "Silverline Robotics",
+    "contact_name": "Jonas Weber",
+    "contact_email": "jweber@client-acme.example",
+    "tier": "enterprise",
+    "status": "active",
+    "account_manager_id": "emp_011"
+  },
+  {
+    "customer_id": "cust_010",
+    "company_name": "Harborview Maritime",
+    "contact_name": "Fatima Zahra",
+    "contact_email": "fzahra@client-acme.example",
+    "tier": "growth",
+    "status": "active",
+    "account_manager_id": "emp_012"
+  },
+  {
+    "customer_id": "cust_011",
+    "company_name": "Cobalt Cloud Analytics",
+    "contact_name": "Ethan Brooks",
+    "contact_email": "ebrooks@client-acme.example",
+    "tier": "growth",
+    "status": "active",
+    "account_manager_id": "emp_013"
+  },
+  {
+    "customer_id": "cust_012",
+    "company_name": "Oakridge Packaging",
+    "contact_name": "Rachel Kim",
+    "contact_email": "rkim@client-acme.example",
+    "tier": "standard",
+    "status": "active",
+    "account_manager_id": "emp_012"
+  }
+]

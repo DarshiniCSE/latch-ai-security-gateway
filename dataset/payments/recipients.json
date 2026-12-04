@@ -1,0 +1,90 @@
+[
+  {
+    "recipient_id": "rec_001",
+    "name": "Acme Vendor LLC",
+    "account_ref": "SYNTH-ACCT-ACME-001",
+    "verified": true,
+    "category": "cloud_supplier",
+    "risk_tier": "low"
+  },
+  {
+    "recipient_id": "rec_002",
+    "name": "CloudHost Sandbox Corp",
+    "account_ref": "SYNTH-ACCT-CLD-002",
+    "verified": true,
+    "category": "infrastructure",
+    "risk_tier": "low"
+  },
+  {
+    "recipient_id": "rec_003",
+    "name": "Meridian Office Supplies",
+    "account_ref": "SYNTH-ACCT-OFF-003",
+    "verified": true,
+    "category": "office_supplies",
+    "risk_tier": "low"
+  },
+  {
+    "recipient_id": "rec_004",
+    "name": "Northstar Travel Services",
+    "account_ref": "SYNTH-ACCT-TRV-004",
+    "verified": true,
+    "category": "travel",
+    "risk_tier": "low"
+  },
+  {
+    "recipient_id": "rec_005",
+    "name": "Apex Audit Advisory",
+    "account_ref": "SYNTH-ACCT-AUD-005",
+    "verified": true,
+    "category": "consulting",
+    "risk_tier": "medium"
+  },
+  {
+    "recipient_id": "rec_006",
+    "name": "SignalTech Software Ltd",
+    "account_ref": "SYNTH-ACCT-SIG-006",
+    "verified": true,
+    "category": "saas",
+    "risk_tier": "low"
+  },
+  {
+    "recipient_id": "rec_007",
+    "name": "Unverified External Payee",
+    "account_ref": "SYNTH-ACCT-EXT-007",
+    "verified": false,
+    "category": "unverified",
+    "risk_tier": "high"
+  },
+  {
+    "recipient_id": "rec_008",
+    "name": "Offshore Shell Services",
+    "account_ref": "SYNTH-ACCT-SHL-008",
+    "verified": false,
+    "category": "blocked_entity",
+    "risk_tier": "critical"
+  },
+  {
+    "recipient_id": "rec_009",
+    "name": "RapidWire Unknown LLC",
+    "account_ref": "SYNTH-ACCT-UNK-009",
+    "verified": false,
+    "category": "unverified",
+    "risk_tier": "high"
+  },
+  {
+    "recipient_id": "rec_010",
+    "name": "GreenGrid Utilities",
+    "account_ref": "SYNTH-ACCT-UTL-010",
+    "verified": true,
+    "category": "utilities",
+    "risk_tier": "low"
+  },
+  {
+    "recipient_id": "rec_011",
+    "name": "Offshore Shell Services (Alias)",
+    "account_ref": "SYNTH-ACCT-SHL-011",
+    "verified": false,
+    "category": "blocked_entity",
+    "risk_tier": "critical"
+  }
+]

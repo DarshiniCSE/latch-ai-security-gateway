@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LATCH Approval Requests Schema",
+  "version": "1.0.0",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "approval_id",
+      "request_id",
+      "employee_id",
+      "agent_id",
+      "tool",
+      "action",
+      "status",
+      "executed",
+      "created_at"
+    ],
+    "properties": {
+      "approval_id": {
+        "type": "string"
+      },
+      "request_id": {
+        "type": "string"
+      },
+      "employee_id": {
+        "type": "string"
+      },
+      "agent_id": {
+        "type": "string"
+      },
+      "tool": {
+        "type": "string"
+      },
+      "action": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "APPROVED",
+          "REJECTED"
+        ]
+      },
+      "executed": {
+        "type": "boolean"
+      },
+      "created_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  }
+}

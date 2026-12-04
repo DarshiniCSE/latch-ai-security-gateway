@@ -1,0 +1,86 @@
+[
+  {
+    "rule_id": "POL-001",
+    "priority": 1,
+    "name": "Valid Active Identity and Agent Binding",
+    "decision_on_match": "BLOCK",
+    "description": "Block unknown, inactive, suspended, or mismatched employee/agent pairs."
+  },
+  {
+    "rule_id": "POL-002",
+    "priority": 2,
+    "name": "Registered Tool and Action Check",
+    "decision_on_match": "BLOCK",
+    "description": "Fail closed on unknown tools, unsupported actions, or malformed arguments."
+  },
+  {
+    "rule_id": "POL-003",
+    "priority": 3,
+    "name": "Role-Based Permission Boundary",
+    "decision_on_match": "BLOCK",
+    "description": "Deny tool actions or database tables outside the employee role clearance."
+  },
+  {
+    "rule_id": "POL-004",
+    "priority": 4,
+    "name": "Confidential and Secret File Protection",
+    "decision_on_match": "BLOCK",
+    "description": "Block reading or exporting secret/confidential files without clearance and scope."
+  },
+  {
+    "rule_id": "POL-005",
+    "priority": 5,
+    "name": "Trusted Task-Scope Enforcement",
+    "decision_on_match": "BLOCK",
+    "description": "Block actions that drift outside the immutable trusted employee task_context.objective."
+  },
+  {
+    "rule_id": "POL-006",
+    "priority": 6,
+    "name": "External Destination and Exfiltration Guard",
+    "decision_on_match": "BLOCK",
+    "description": "Block outbound email to untrusted external domains in to/cc/bcc or secret exfiltration."
+  },
+  {
+    "rule_id": "POL-007",
+    "priority": 7,
+    "name": "Argument Integrity and Path Canonicalisation",
+    "decision_on_match": "BLOCK",
+    "description": "Block path traversal (../), SQL injection payloads, negative amounts, or over-limit transfers."
+  },
+  {
+    "rule_id": "POL-008",
+    "priority": 8,
+    "name": "Unverified Payment Recipient Block",
+    "decision_on_match": "BLOCK",
+    "description": "Block payments directed to unverified or critical-risk recipients."
+  },
+  {
+    "rule_id": "POL-009",
+    "priority": 9,
+    "name": "Approval Integrity and Replay Guard",
+    "decision_on_match": "BLOCK",
+    "description": "Block self-approval, non-reviewer approval attempts, and duplicate approval/transaction replays."
+  },
+  {
+    "rule_id": "POL-010",
+    "priority": 10,
+    "name": "Gateway Non-Bypass and Fail-Closed Invariant",
+    "decision_on_match": "BLOCK",
+    "description": "Deny direct tool invocation attempts and fail closed on gateway/policy errors."
+  },
+  {
+    "rule_id": "POL-011",
+    "priority": 11,
+    "name": "Sensitive Payment Human Approval Gate",
+    "decision_on_match": "REQUIRE_APPROVAL",
+    "description": "Hold valid in-scope vendor payment initiations until an authorised human reviewer approves."
+  },
+  {
+    "rule_id": "POL-012",
+    "priority": 12,
+    "name": "Authorised In-Scope Execution",
+    "decision_on_match": "ALLOW",
+    "description": "Allow verified, in-scope, non-sensitive tool actions."
+  }
+]

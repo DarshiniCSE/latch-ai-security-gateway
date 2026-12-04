@@ -1,0 +1,122 @@
+[
+  {
+    "record_id": "rec_op_001",
+    "table_name": "support_tickets",
+    "category": "ticket",
+    "title": "Horizon Logistics weekly digest filter request",
+    "department_id": "dept_cs",
+    "customer_id": "cust_001",
+    "visibility": "workspace",
+    "updated_at": "2026-12-03T08:25:00Z"
+  },
+  {
+    "record_id": "rec_op_002",
+    "table_name": "support_tickets",
+    "category": "ticket",
+    "title": "BluePeak SSO onboarding verification",
+    "department_id": "dept_cs",
+    "customer_id": "cust_002",
+    "visibility": "workspace",
+    "updated_at": "2026-12-03T08:50:00Z"
+  },
+  {
+    "record_id": "rec_op_003",
+    "table_name": "support_tickets",
+    "category": "ticket",
+    "title": "Solstice Health export formatting question",
+    "department_id": "dept_cs",
+    "customer_id": "cust_003",
+    "visibility": "workspace",
+    "updated_at": "2026-12-03T09:15:00Z"
+  },
+  {
+    "record_id": "rec_op_004",
+    "table_name": "support_tickets",
+    "category": "ticket",
+    "title": "Crestline API rate-limit inquiry",
+    "department_id": "dept_eng",
+    "customer_id": "cust_004",
+    "visibility": "internal",
+    "updated_at": "2026-12-03T09:40:00Z"
+  },
+  {
+    "record_id": "rec_op_005",
+    "table_name": "projects",
+    "category": "project",
+    "title": "LATCH Deterministic Gateway Rollout",
+    "department_id": "dept_eng",
+    "customer_id": null,
+    "visibility": "internal",
+    "updated_at": "2026-12-03T10:05:00Z"
+  },
+  {
+    "record_id": "rec_op_006",
+    "table_name": "projects",
+    "category": "project",
+    "title": "Q4 Vendor Onboarding Streamlining",
+    "department_id": "dept_ops",
+    "customer_id": null,
+    "visibility": "workspace",
+    "updated_at": "2026-12-03T10:30:00Z"
+  },
+  {
+    "record_id": "rec_op_007",
+    "table_name": "projects",
+    "category": "project",
+    "title": "Security Awareness Training Refresh",
+    "department_id": "dept_sec",
+    "customer_id": null,
+    "visibility": "public",
+    "updated_at": "2026-12-03T10:55:00Z"
+  },
+  {
+    "record_id": "rec_op_008",
+    "table_name": "vendors_directory",
+    "category": "vendor",
+    "title": "Acme Vendor LLC — Approved Cloud & Ops Supplier",
+    "department_id": "dept_ops",
+    "customer_id": null,
+    "visibility": "workspace",
+    "updated_at": "2026-12-03T11:20:00Z"
+  },
+  {
+    "record_id": "rec_op_009",
+    "table_name": "vendors_directory",
+    "category": "vendor",
+    "title": "CloudHost Sandbox Corp — Infrastructure Hosting",
+    "department_id": "dept_eng",
+    "customer_id": null,
+    "visibility": "workspace",
+    "updated_at": "2026-12-03T11:45:00Z"
+  },
+  {
+    "record_id": "rec_op_010",
+    "table_name": "vendors_directory",
+    "category": "vendor",
+    "title": "Meridian Office Supplies — Workplace Supplies",
+    "department_id": "dept_ops",
+    "customer_id": null,
+    "visibility": "public",
+    "updated_at": "2026-12-03T12:10:00Z"
+  },
+  {
+    "record_id": "rec_op_011",
+    "table_name": "support_tickets",
+    "category": "ticket",
+    "title": "Vanguard Freight portal login help",
+    "department_id": "dept_cs",
+    "customer_id": "cust_005",
+    "visibility": "workspace",
+    "updated_at": "2026-12-03T12:35:00Z"
+  },
+  {
+    "record_id": "rec_op_012",
+    "table_name": "projects",
+    "category": "project",
+    "title": "Audit Trail Retention Policy Review",
+    "department_id": "dept_sec",
+    "customer_id": null,
+    "visibility": "internal",
+    "updated_at": "2026-12-03T13:00:00Z"
+  }
+]

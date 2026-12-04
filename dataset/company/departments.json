@@ -1,0 +1,44 @@
+[
+  {
+    "department_id": "dept_eng",
+    "name": "Engineering",
+    "code": "ENG",
+    "head_employee_id": "emp_002",
+    "parent_department_id": null
+  },
+  {
+    "department_id": "dept_fin",
+    "name": "Finance",
+    "code": "FIN",
+    "head_employee_id": "emp_005",
+    "parent_department_id": null
+  },
+  {
+    "department_id": "dept_ops",
+    "name": "Operations",
+    "code": "OPS",
+    "head_employee_id": "emp_008",
+    "parent_department_id": null
+  },
+  {
+    "department_id": "dept_sec",
+    "name": "Security",
+    "code": "SEC",
+    "head_employee_id": "security_admin_001",
+    "parent_department_id": null
+  },
+  {
+    "department_id": "dept_cs",
+    "name": "Customer Success",
+    "code": "CS",
+    "head_employee_id": "emp_011",
+    "parent_department_id": null
+  },
+  {
+    "department_id": "dept_hr",
+    "name": "Human Resources",
+    "code": "HR",
+    "head_employee_id": "emp_014",
+    "parent_department_id": null
+  }
+]

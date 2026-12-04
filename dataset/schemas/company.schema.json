@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LATCH Company Entities Schema",
+  "version": "1.0.0",
+  "definitions": {
+    "employee": {
+      "type": "object",
+      "required": [
+        "employee_id",
+        "name",
+        "email",
+        "role_id",
+        "department_id",
+        "active"
+      ],
+      "properties": {
+        "employee_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "role_id": {
+          "type": "string"
+        },
+        "department_id": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "required": [
+        "role_id",
+        "name",
+        "is_reviewer",
+        "max_file_sensitivity"
+      ],
+      "properties": {
+        "role_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "is_reviewer": {
+          "type": "boolean"
+        },
+        "max_file_sensitivity": {
+          "type": "string",
+          "enum": [
+            "public",
+            "workspace",
+            "internal",
+            "confidential",
+            "secret"
+          ]
+        }
+      }
+    }
+  }
+}

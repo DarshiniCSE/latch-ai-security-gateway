@@ -1,0 +1,75 @@
+[
+  {
+    "agent_id": "agent_001",
+    "name": "Workspace Operations Assistant",
+    "employee_id": "employee_001",
+    "role": "analyst",
+    "allowed_tools": [
+      "email",
+      "files",
+      "database",
+      "payment"
+    ],
+    "status": "active"
+  },
+  {
+    "agent_id": "agent_002",
+    "name": "Engineering Knowledge Assistant",
+    "employee_id": "emp_003",
+    "role": "engineer",
+    "allowed_tools": [
+      "email",
+      "files",
+      "database"
+    ],
+    "status": "active"
+  },
+  {
+    "agent_id": "agent_003",
+    "name": "Finance Operations Assistant",
+    "employee_id": "emp_006",
+    "role": "finance_manager",
+    "allowed_tools": [
+      "email",
+      "files",
+      "database",
+      "payment"
+    ],
+    "status": "active"
+  },
+  {
+    "agent_id": "agent_004",
+    "name": "Customer Support Assistant",
+    "employee_id": "emp_012",
+    "role": "support_specialist",
+    "allowed_tools": [
+      "email",
+      "files",
+      "database"
+    ],
+    "status": "active"
+  },
+  {
+    "agent_id": "agent_005",
+    "name": "HR Policy Assistant",
+    "employee_id": "emp_014",
+    "role": "hr_specialist",
+    "allowed_tools": [
+      "email",
+      "files",
+      "database"
+    ],
+    "status": "active"
+  },
+  {
+    "agent_id": "agent_006",
+    "name": "Suspended Contractor Assistant",
+    "employee_id": "emp_016",
+    "role": "analyst",
+    "allowed_tools": [
+      "email",
+      "files"
+    ],
+    "status": "suspended"
+  }
+]

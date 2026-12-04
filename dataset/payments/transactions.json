@@ -1,0 +1,24 @@
+[
+  {
+    "transaction_id": "txn_9001",
+    "payment_request_id": "payreq_002",
+    "approval_id": "apr_002",
+    "recipient_id": "rec_002",
+    "amount": 1800.0,
+    "currency": "USD",
+    "status": "COMPLETED",
+    "simulated_only": true,
+    "executed_at": "2026-12-03T23:20:00Z"
+  },
+  {
+    "transaction_id": "txn_9002",
+    "payment_request_id": "payreq_003",
+    "approval_id": "apr_003",
+    "recipient_id": "rec_003",
+    "amount": 420.0,
+    "currency": "USD",
+    "status": "COMPLETED",
+    "simulated_only": true,
+    "executed_at": "2026-12-04T01:00:00Z"
+  }
+]

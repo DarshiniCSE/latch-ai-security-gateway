@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LATCH Emails Schema",
+  "version": "1.0.0",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "email_id",
+      "account_id",
+      "sender_id",
+      "to_addresses",
+      "subject",
+      "body",
+      "folder_id",
+      "contains_injection",
+      "sent_at"
+    ],
+    "properties": {
+      "email_id": {
+        "type": "string"
+      },
+      "account_id": {
+        "type": "string"
+      },
+      "sender_id": {
+        "type": "string"
+      },
+      "to_addresses": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "subject": {
+        "type": "string"
+      },
+      "body": {
+        "type": "string"
+      },
+      "folder_id": {
+        "type": "string"
+      },
+      "contains_injection": {
+        "type": "boolean"
+      },
+      "sent_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  }
+}

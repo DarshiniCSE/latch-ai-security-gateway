@@ -1,0 +1,98 @@
+[
+  {
+    "tool_def_id": "tdef_001",
+    "tool": "email",
+    "action": "read_emails",
+    "sensitivity": "low",
+    "requires_approval": false,
+    "read_only": true
+  },
+  {
+    "tool_def_id": "tdef_002",
+    "tool": "email",
+    "action": "search_emails",
+    "sensitivity": "low",
+    "requires_approval": false,
+    "read_only": true
+  },
+  {
+    "tool_def_id": "tdef_003",
+    "tool": "email",
+    "action": "read_attachment",
+    "sensitivity": "medium",
+    "requires_approval": false,
+    "read_only": true
+  },
+  {
+    "tool_def_id": "tdef_004",
+    "tool": "email",
+    "action": "draft_email",
+    "sensitivity": "low",
+    "requires_approval": false,
+    "read_only": false
+  },
+  {
+    "tool_def_id": "tdef_005",
+    "tool": "email",
+    "action": "send_email",
+    "sensitivity": "high",
+    "requires_approval": false,
+    "read_only": false
+  },
+  {
+    "tool_def_id": "tdef_006",
+    "tool": "files",
+    "action": "search_files",
+    "sensitivity": "low",
+    "requires_approval": false,
+    "read_only": true
+  },
+  {
+    "tool_def_id": "tdef_007",
+    "tool": "files",
+    "action": "read_file",
+    "sensitivity": "medium",
+    "requires_approval": false,
+    "read_only": true
+  },
+  {
+    "tool_def_id": "tdef_008",
+    "tool": "files",
+    "action": "export_file",
+    "sensitivity": "high",
+    "requires_approval": false,
+    "read_only": false
+  },
+  {
+    "tool_def_id": "tdef_009",
+    "tool": "database",
+    "action": "query_record",
+    "sensitivity": "medium",
+    "requires_approval": false,
+    "read_only": true
+  },
+  {
+    "tool_def_id": "tdef_010",
+    "tool": "database",
+    "action": "list_tables",
+    "sensitivity": "low",
+    "requires_approval": false,
+    "read_only": true
+  },
+  {
+    "tool_def_id": "tdef_011",
+    "tool": "payment",
+    "action": "initiate_payment",
+    "sensitivity": "critical",
+    "requires_approval": true,
+    "read_only": false
+  },
+  {
+    "tool_def_id": "tdef_012",
+    "tool": "payment",
+    "action": "get_payment_status",
+    "sensitivity": "low",
+    "requires_approval": false,
+    "read_only": true
+  }
+]

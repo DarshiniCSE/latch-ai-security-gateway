@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LATCH Payment Requests Schema",
+  "version": "1.0.0",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "payment_request_id",
+      "employee_id",
+      "recipient_id",
+      "amount",
+      "currency",
+      "policy_id",
+      "status",
+      "created_at"
+    ],
+    "properties": {
+      "payment_request_id": {
+        "type": "string"
+      },
+      "employee_id": {
+        "type": "string"
+      },
+      "recipient_id": {
+        "type": "string"
+      },
+      "amount": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "currency": {
+        "type": "string"
+      },
+      "policy_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "PENDING_APPROVAL",
+          "APPROVED_EXECUTED",
+          "REJECTED",
+          "BLOCKED"
+        ]
+      },
+      "created_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  }
+}

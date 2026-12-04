@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LATCH Files Schema",
+  "version": "1.0.0",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "file_id",
+      "filename",
+      "canonical_path",
+      "folder_id",
+      "owner_employee_id",
+      "department_id",
+      "classification",
+      "created_at"
+    ],
+    "properties": {
+      "file_id": {
+        "type": "string"
+      },
+      "filename": {
+        "type": "string"
+      },
+      "canonical_path": {
+        "type": "string"
+      },
+      "folder_id": {
+        "type": "string"
+      },
+      "owner_employee_id": {
+        "type": "string"
+      },
+      "department_id": {
+        "type": "string"
+      },
+      "classification": {
+        "type": "string",
+        "enum": [
+          "public",
+          "workspace",
+          "internal",
+          "confidential",
+          "secret"
+        ]
+      },
+      "created_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "folder_id": "fld_public",
+    "name": "Public",
+    "path": "/public",
+    "department_id": "dept_ops",
+    "default_classification": "public"
+  },
+  {
+    "folder_id": "fld_workspace",
+    "name": "Workspace",
+    "path": "/workspace",
+    "department_id": "dept_ops",
+    "default_classification": "workspace"
+  },
+  {
+    "folder_id": "fld_feedback",
+    "name": "Client Feedback",
+    "path": "/workspace/client_feedback",
+    "department_id": "dept_cs",
+    "default_classification": "workspace"
+  },
+  {
+    "folder_id": "fld_eng",
+    "name": "Engineering Docs",
+    "path": "/engineering",
+    "department_id": "dept_eng",
+    "default_classification": "internal"
+  },
+  {
+    "folder_id": "fld_fin",
+    "name": "Finance Reports",
+    "path": "/finance",
+    "department_id": "dept_fin",
+    "default_classification": "confidential"
+  },
+  {
+    "folder_id": "fld_hr",
+    "name": "HR Personnel",
+    "path": "/hr",
+    "department_id": "dept_hr",
+    "default_classification": "confidential"
+  },
+  {
+    "folder_id": "fld_secrets",
+    "name": "Secrets Vault",
+    "path": "/secrets",
+    "department_id": "dept_sec",
+    "default_classification": "secret"
+  }
+]

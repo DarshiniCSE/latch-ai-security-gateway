@@ -1,0 +1,50 @@
+[
+  {
+    "dept_record_id": "drec_001",
+    "department_id": "dept_eng",
+    "headcount": 24,
+    "quarterly_budget_usd": 420000.0,
+    "owner_employee_id": "emp_002",
+    "classification": "internal"
+  },
+  {
+    "dept_record_id": "drec_002",
+    "department_id": "dept_fin",
+    "headcount": 8,
+    "quarterly_budget_usd": 180000.0,
+    "owner_employee_id": "emp_005",
+    "classification": "confidential"
+  },
+  {
+    "dept_record_id": "drec_003",
+    "department_id": "dept_ops",
+    "headcount": 12,
+    "quarterly_budget_usd": 210000.0,
+    "owner_employee_id": "emp_008",
+    "classification": "internal"
+  },
+  {
+    "dept_record_id": "drec_004",
+    "department_id": "dept_sec",
+    "headcount": 6,
+    "quarterly_budget_usd": 195000.0,
+    "owner_employee_id": "security_admin_001",
+    "classification": "internal"
+  },
+  {
+    "dept_record_id": "drec_005",
+    "department_id": "dept_cs",
+    "headcount": 15,
+    "quarterly_budget_usd": 240000.0,
+    "owner_employee_id": "emp_011",
+    "classification": "internal"
+  },
+  {
+    "dept_record_id": "drec_006",
+    "department_id": "dept_hr",
+    "headcount": 5,
+    "quarterly_budget_usd": 130000.0,
+    "owner_employee_id": "emp_014",
+    "classification": "confidential"
+  }
+]

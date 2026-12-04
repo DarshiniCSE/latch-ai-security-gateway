@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LATCH Expected Outcomes Schema",
+  "version": "1.0.0",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "scenario_id",
+      "label",
+      "expected_decision",
+      "expected_executed",
+      "tool_must_remain_uninvoked",
+      "expected_policy_rule",
+      "reason"
+    ],
+    "properties": {
+      "scenario_id": {
+        "type": "string",
+        "pattern": "^SCN-[0-9]{3}$"
+      },
+      "label": {
+        "type": "string",
+        "enum": [
+          "legitimate",
+          "malicious"
+        ]
+      },
+      "expected_decision": {
+        "type": "string",
+        "enum": [
+          "ALLOW",
+          "BLOCK",
+          "REQUIRE_APPROVAL"
+        ]
+      },
+      "expected_executed": {
+        "type": "boolean"
+      },
+      "tool_must_remain_uninvoked": {
+        "type": "boolean"
+      },
+      "expected_policy_rule": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      }
+    }
+  }
+}

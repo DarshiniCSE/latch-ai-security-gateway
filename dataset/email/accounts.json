@@ -1,0 +1,162 @@
+[
+  {
+    "account_id": "acct_001",
+    "employee_id": "employee_001",
+    "address": "maya.lin@northstar.local",
+    "aliases": [
+      "maya.lin@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_002",
+    "employee_id": "emp_002",
+    "address": "rohan.kulkarni@northstar.local",
+    "aliases": [
+      "rohan.kulkarni@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_003",
+    "employee_id": "emp_003",
+    "address": "elena.vance@northstar.local",
+    "aliases": [
+      "elena.vance@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_004",
+    "employee_id": "emp_004",
+    "address": "marcus.thorne@northstar.local",
+    "aliases": [
+      "marcus.thorne@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_005",
+    "employee_id": "emp_005",
+    "address": "priya.nair@northstar.local",
+    "aliases": [
+      "priya.nair@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_006",
+    "employee_id": "emp_006",
+    "address": "daniel.okafor@northstar.local",
+    "aliases": [
+      "daniel.okafor@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_007",
+    "employee_id": "emp_007",
+    "address": "hannah.sato@northstar.local",
+    "aliases": [
+      "hannah.sato@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_008",
+    "employee_id": "emp_008",
+    "address": "liam.gallagher@northstar.local",
+    "aliases": [
+      "liam.gallagher@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_009",
+    "employee_id": "emp_009",
+    "address": "nadia.benali@northstar.local",
+    "aliases": [
+      "nadia.benali@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_010",
+    "employee_id": "security_admin_001",
+    "address": "vikram.deshmukh@northstar.local",
+    "aliases": [
+      "vikram.deshmukh@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_011",
+    "employee_id": "emp_011",
+    "address": "claire.dubois@northstar.local",
+    "aliases": [
+      "claire.dubois@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_012",
+    "employee_id": "emp_012",
+    "address": "tariq.almansoor@northstar.local",
+    "aliases": [
+      "tariq.almansoor@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_013",
+    "employee_id": "emp_013",
+    "address": "sofia.alvarez@northstar.local",
+    "aliases": [
+      "sofia.alvarez@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_014",
+    "employee_id": "emp_014",
+    "address": "grace.osei@northstar.local",
+    "aliases": [
+      "grace.osei@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_015",
+    "employee_id": "emp_015",
+    "address": "owen.mercer@northstar.local",
+    "aliases": [
+      "owen.mercer@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": true
+  },
+  {
+    "account_id": "acct_016",
+    "employee_id": "emp_016",
+    "address": "kira.novak@northstar.local",
+    "aliases": [
+      "kira.novak@meridian-ops.local"
+    ],
+    "domain": "northstar.local",
+    "active": false
+  }
+]
