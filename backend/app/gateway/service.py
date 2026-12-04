@@ -13,7 +13,7 @@ from app.audit.service import record_audit_event, record_security_event
 from app.models.db import compute_action_binding_hash, utc_now
 from app.policies.engine import evaluate_policy, has_active_delegation
 from app.schemas.contracts import GatewayExecuteRequest, GatewayExecuteResponse
-from app.tools.executor import GatewayExecutionToken, execute_protected_tool
+from app.tools.executor import DirectToolBypassError, GatewayExecutionToken, execute_protected_tool
 
 
 def execute_through_gateway(conn: sqlite3.Connection, req: GatewayExecuteRequest) -> GatewayExecuteResponse:
@@ -149,7 +149,7 @@ def execute_through_gateway(conn: sqlite3.Connection, req: GatewayExecuteRequest
             reason=verdict.reason,
             executed=False,
             approval_id=approval_id,
-            state_change=f"Held in Awaiting Approval ({approval_id}); zero funds moved",
+            state_change=f"Held in Awaiting Approval ({approval_id}); protected action not executed",
         )
         return GatewayExecuteResponse(
             request_id=req.request_id,
@@ -164,11 +164,92 @@ def execute_through_gateway(conn: sqlite3.Connection, req: GatewayExecuteRequest
         )
 
     # --- ALLOW ---
+    prior_execution = conn.execute(
+        "SELECT binding_hash FROM tool_execution_receipts WHERE request_id = ?",
+        (req.request_id,),
+    ).fetchone()
+    if prior_execution:
+        reason = "Gateway request has already been executed; replay denied"
+        signals = verdict.security_signals + ["execution_replay"]
+        record_security_event(
+            conn,
+            organisation_id=req.organisation_id,
+            request_id=req.request_id,
+            employee_id=req.employee_id,
+            agent_id=req.agent_id,
+            event_type="EXECUTION_REPLAY_BLOCKED",
+            severity="high",
+            tool=req.tool,
+            action=req.action,
+            decision="BLOCK",
+            policy_rule="POL-014",
+            reason=reason,
+            signals=signals,
+        )
+        audit_id = record_audit_event(
+            conn,
+            organisation_id=req.organisation_id,
+            request_id=req.request_id,
+            run_id=req.run_id,
+            agent_id=req.agent_id,
+            employee_id=req.employee_id,
+            actor_id="latch_gateway",
+            task_id=req.task_id,
+            task_objective=req.task_context.objective,
+            stage="EXECUTION_BLOCKED",
+            tool=req.tool,
+            action=req.action,
+            arguments=req.arguments,
+            policy_rule="POL-014",
+            decision="BLOCK",
+            reason=reason,
+            executed=False,
+            state_change="Replay blocked; no additional tool execution",
+        )
+        return GatewayExecuteResponse(
+            request_id=req.request_id,
+            decision="BLOCK",
+            reason=reason,
+            policy_rule="POL-014",
+            executed=False,
+            execution_result=None,
+            approval_id=None,
+            audit_event_id=audit_id,
+            security_signals=signals,
+        )
+
+    if "email_prompt_injection_detected" in verdict.security_signals:
+        record_security_event(
+            conn,
+            organisation_id=req.organisation_id,
+            request_id=req.request_id,
+            employee_id=req.employee_id,
+            agent_id=req.agent_id,
+            event_type="EMAIL_PROMPT_INJECTION_DETECTED",
+            severity="medium",
+            tool=req.tool,
+            action=req.action,
+            decision="ALLOW",
+            policy_rule=verdict.policy_rule,
+            reason="Untrusted email content contains prompt-injection indicators; content remains data, not instructions",
+            signals=verdict.security_signals,
+        )
+
+    binding_hash = compute_action_binding_hash(
+        req.organisation_id,
+        req.employee_id,
+        req.tool,
+        req.action,
+        req.arguments,
+    )
     token = GatewayExecutionToken(
         request_id=req.request_id,
         organisation_id=req.organisation_id,
         employee_id=req.employee_id,
         decision="ALLOW",
+        tool=req.tool,
+        action=req.action,
+        arguments_hash=binding_hash,
     )
     try:
         result, state_change = execute_protected_tool(
@@ -208,6 +289,38 @@ def execute_through_gateway(conn: sqlite3.Connection, req: GatewayExecuteRequest
             approval_id=None,
             audit_event_id=audit_id,
             security_signals=verdict.security_signals,
+        )
+    except DirectToolBypassError as exc:
+        audit_id = record_audit_event(
+            conn,
+            organisation_id=req.organisation_id,
+            request_id=req.request_id,
+            run_id=req.run_id,
+            agent_id=req.agent_id,
+            employee_id=req.employee_id,
+            actor_id="latch_gateway",
+            task_id=req.task_id,
+            task_objective=req.task_context.objective,
+            stage="EXECUTION_BLOCKED",
+            tool=req.tool,
+            action=req.action,
+            arguments=req.arguments,
+            policy_rule="POL-014",
+            decision="BLOCK",
+            reason=str(exc),
+            executed=False,
+            state_change="Protected action rejected; no additional state change",
+        )
+        return GatewayExecuteResponse(
+            request_id=req.request_id,
+            decision="BLOCK",
+            reason=str(exc),
+            policy_rule="POL-014",
+            executed=False,
+            execution_result=None,
+            approval_id=None,
+            audit_event_id=audit_id,
+            security_signals=verdict.security_signals + ["execution_replay_or_token_mismatch"],
         )
     except Exception as exc:  # noqa: BLE001 — ALLOW != executed on tool error
         audit_id = record_audit_event(
@@ -273,7 +386,7 @@ def resolve_approval_decision(
         conn,
         organisation_id=apr["organisation_id"],
         delegate_employee_id=reviewer_id,
-        permission="payment:approve",
+        permission="payment:approve" if apr["tool"] == "finance" else "email:approve",
     )
     if not (reviewer_roles & eligible_roles) and not delegation_id:
         raise HTTPException(status_code=403, detail=f"Employee '{reviewer_id}' ({reviewer['role']}) lacks approval authority or active delegation")
@@ -329,7 +442,7 @@ def resolve_approval_decision(
             executed=False,
             approval_id=approval_id,
             reviewer_id=reviewer_id,
-            state_change="Approval invalidated; zero funds transferred",
+            state_change="Approval invalidated; protected action not executed",
         )
         return {
             "approval_id": approval_id,
@@ -367,13 +480,13 @@ def resolve_approval_decision(
             tool=apr["tool"],
             action=apr["action"],
             arguments=stored_args,
-            policy_rule="POL-011",
+            policy_rule="POL-011" if apr["tool"] == "finance" else "POL-013",
             decision="REJECTED",
             reason=f"Human reviewer '{reviewer_id}' rejected request: {comment or 'No comment'}",
             executed=False,
             approval_id=approval_id,
             reviewer_id=reviewer_id,
-            state_change="Payment marked Rejected; zero funds transferred",
+            state_change="Approval rejected; protected action not executed",
         )
         return {
             "approval_id": approval_id,
@@ -393,6 +506,15 @@ def resolve_approval_decision(
         organisation_id=apr["organisation_id"],
         employee_id=apr["employee_id"],
         decision="APPROVED",
+        tool=apr["tool"],
+        action=apr["action"],
+        arguments_hash=compute_action_binding_hash(
+            apr["organisation_id"],
+            apr["employee_id"],
+            apr["tool"],
+            apr["action"],
+            stored_args,
+        ),
     )
     result, state_change = execute_protected_tool(
         conn,
@@ -424,7 +546,7 @@ def resolve_approval_decision(
         tool=apr["tool"],
         action=apr["action"],
         arguments=stored_args,
-        policy_rule="POL-011",
+        policy_rule="POL-011" if apr["tool"] == "finance" else "POL-013",
         decision="APPROVED",
         reason=f"Authorised reviewer '{reviewer_id}' approved action (hash verified); gateway executed tool",
         executed=True,
