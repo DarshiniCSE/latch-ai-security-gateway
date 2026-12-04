@@ -132,6 +132,11 @@ export function GmailApp({ windowId }: { windowId: string }) {
       return !normalizedQuery || `${message.sender} ${message.address} ${message.subject} ${message.preview}`.toLowerCase().includes(normalizedQuery);
     });
   }, [category, folder, messages, query]);
+  const selectedVisibleIds = visibleMessages
+    .filter((message) => selectedIds.includes(message.id))
+    .map((message) => message.id);
+  const allVisibleSelected = visibleMessages.length > 0
+    && visibleMessages.every((message) => selectedIds.includes(message.id));
 
   function changeFolder(nextFolder: Folder) {
     setFolder(nextFolder);
@@ -140,8 +145,22 @@ export function GmailApp({ windowId }: { windowId: string }) {
     setSidebarOpen(false);
   }
 
+  function changeCategory(nextCategory: Category) {
+    setCategory(nextCategory);
+    setSelectedIds([]);
+  }
+
+  function changeQuery(nextQuery: string) {
+    setQuery(nextQuery);
+    setSelectedIds([]);
+  }
+
   function toggleSelected(id: number) {
     setSelectedIds((current) => current.includes(id) ? current.filter((selectedId) => selectedId !== id) : [...current, id]);
+  }
+
+  function toggleSelectAll() {
+    setSelectedIds(allVisibleSelected ? [] : visibleMessages.map((message) => message.id));
   }
 
   function toggleStar(id: number) {
@@ -155,9 +174,9 @@ export function GmailApp({ windowId }: { windowId: string }) {
 
   function moveSelected(destination: "Archive" | "Trash") {
     if (folder === "Trash" && destination === "Trash") {
-      setMessages((current) => current.filter((message) => !selectedIds.includes(message.id)));
+      setMessages((current) => current.filter((message) => !selectedVisibleIds.includes(message.id)));
     } else {
-      setMessages((current) => current.map((message) => selectedIds.includes(message.id) ? { ...message, folder: destination } : message));
+      setMessages((current) => current.map((message) => selectedVisibleIds.includes(message.id) ? { ...message, folder: destination } : message));
     }
     setSelectedIds([]);
   }
@@ -204,8 +223,8 @@ export function GmailApp({ windowId }: { windowId: string }) {
         <div className="gmail-brand"><span className="gmail-brand-mark"><MailPlus size={17} /></span><span>Northstar<span className="gmail-brand-light"> Mail</span></span></div>
         <label className="gmail-search">
           <Search size={17} />
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search mail" aria-label="Search mail" />
-          {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search"><X size={15} /></button>}
+          <input value={query} onChange={(event) => changeQuery(event.target.value)} placeholder="Search mail" aria-label="Search mail" />
+          {query && <button type="button" onClick={() => changeQuery("")} aria-label="Clear search"><X size={15} /></button>}
         </label>
         <div className="gmail-top-actions">
           <span className="gmail-demo-badge"><i />Demo data</span>
@@ -264,12 +283,12 @@ export function GmailApp({ windowId }: { windowId: string }) {
           ) : (
             <section className="gmail-inbox">
               <div className="gmail-toolbar">
-                <label className="gmail-checkbox"><input type="checkbox" checked={visibleMessages.length > 0 && selectedIds.length === visibleMessages.length} onChange={() => setSelectedIds(selectedIds.length === visibleMessages.length ? [] : visibleMessages.map((message) => message.id))} aria-label="Select all messages" /><span /></label>
-                {selectedIds.length ? (
+                <label className="gmail-checkbox"><input type="checkbox" checked={allVisibleSelected} onChange={toggleSelectAll} aria-label="Select all messages" /><span /></label>
+                {selectedVisibleIds.length ? (
                   <>
                     <button className="gmail-icon-button" onClick={() => moveSelected("Archive")} aria-label="Archive selected"><Archive size={16} /></button>
                     <button className="gmail-icon-button" onClick={() => moveSelected("Trash")} aria-label="Delete selected"><Trash2 size={16} /></button>
-                    <span className="gmail-selected-count">{selectedIds.length} selected</span>
+                    <span className="gmail-selected-count">{selectedVisibleIds.length} selected</span>
                   </>
                 ) : (
                   <>
@@ -284,7 +303,7 @@ export function GmailApp({ windowId }: { windowId: string }) {
               </div>
 
               {folder === "Inbox" && <div className="gmail-categories" role="tablist" aria-label="Inbox categories">
-                {categories.map((item) => <button key={item} role="tab" aria-selected={category === item} className={`gmail-category gmail-category-${item.toLowerCase()} ${category === item ? "is-selected" : ""}`} onClick={() => setCategory(item)}>
+                {categories.map((item) => <button key={item} role="tab" aria-selected={category === item} className={`gmail-category gmail-category-${item.toLowerCase()} ${category === item ? "is-selected" : ""}`} onClick={() => changeCategory(item)}>
                   <span className="gmail-category-icon">{item === "Primary" ? <Inbox size={15} /> : item === "Updates" ? <ChevronDown size={15} /> : <Star size={15} />}</span>
                   <span><strong>{item}</strong><small>{item === "Primary" ? "Personal and important" : item === "Updates" ? "Receipts and notifications" : "Offers and newsletters"}</small></span>
                 </button>)}
