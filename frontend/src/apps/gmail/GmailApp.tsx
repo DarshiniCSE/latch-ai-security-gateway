@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   Archive,
   ArrowLeft,
@@ -19,13 +19,15 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { latchApi } from "../../services/api";
+import type { MailItem } from "../../types/latch";
 import "./gmail.css";
 
 type Folder = "Inbox" | "Starred" | "Snoozed" | "Sent" | "Drafts" | "Archive" | "Trash";
 type Category = "Primary" | "Updates" | "Promotions";
 
 interface Message {
-  id: number;
+  id: string;
   sender: string;
   address: string;
   subject: string;
@@ -40,63 +42,6 @@ interface Message {
   avatar: string;
 }
 
-const initialMessages: Message[] = [
-  {
-    id: 1, sender: "Maya Chen", address: "maya@northstar.design", subject: "A few thoughts on the launch",
-    preview: "The new direction is looking great. I left a couple of notes on the final screens…",
-    body: "The new direction is looking great. I left a couple of notes on the final screens — mostly small things around the handoff. The rest feels ready to share with the team.\n\nThanks for all the thoughtful work on this.",
-    date: "10:42 AM", category: "Primary", folder: "Inbox", unread: true, starred: true, initials: "MC", avatar: "lilac",
-  },
-  {
-    id: 2, sender: "Studio Fieldwork", address: "hello@fieldwork.studio", subject: "Your project files are ready",
-    preview: "Everything from yesterday is in the shared folder. The revised deck and the original…",
-    body: "Everything from yesterday is in the shared folder. The revised deck and the original assets are both included. Let us know if you need anything else before the review.",
-    date: "9:18 AM", category: "Primary", folder: "Inbox", unread: true, starred: false, initials: "SF", avatar: "peach",
-  },
-  {
-    id: 3, sender: "Noah Williams", address: "noah.w@hey.com", subject: "Re: Saturday plans",
-    preview: "That little place by the water sounds perfect. I can meet you there around six…",
-    body: "That little place by the water sounds perfect. I can meet you there around six if that works? Looking forward to it.",
-    date: "Yesterday", category: "Primary", folder: "Inbox", unread: false, starred: false, initials: "NW", avatar: "mint",
-  },
-  {
-    id: 4, sender: "Linear", address: "updates@linear.app", subject: "Your weekly product digest",
-    preview: "A quick look at what shipped this week, what is in progress, and what your team…",
-    body: "A quick look at what shipped this week, what is in progress, and what your team is focusing on next. Open your workspace to see the full update.",
-    date: "Yesterday", category: "Updates", folder: "Inbox", unread: false, starred: false, initials: "L", avatar: "ink",
-  },
-  {
-    id: 5, sender: "Ari Patel", address: "ari@smallhours.co", subject: "The photos from the weekend",
-    preview: "Finally got around to picking my favorites. There are a few in here that I think…",
-    body: "Finally got around to picking my favorites. There are a few in here that I think you will really like. Hope your week is off to a good start!",
-    date: "Tue", category: "Primary", folder: "Inbox", unread: false, starred: true, initials: "AP", avatar: "butter",
-  },
-  {
-    id: 6, sender: "Notion", address: "team@notion.so", subject: "Your workspace, all caught up",
-    preview: "You have 3 updates from your team this week. Catch up on the pages and projects…",
-    body: "You have 3 updates from your team this week. Catch up on the pages and projects you follow whenever you are ready.",
-    date: "Tue", category: "Updates", folder: "Inbox", unread: false, starred: false, initials: "N", avatar: "slate",
-  },
-  {
-    id: 7, sender: "Sunday Supply", address: "notes@sundaysupply.com", subject: "A little something for your everyday",
-    preview: "Meet the pieces we keep reaching for. Thoughtful things, made to last, and a small…",
-    body: "Meet the pieces we keep reaching for. Thoughtful things, made to last, and a small thank-you inside.",
-    date: "Mon", category: "Promotions", folder: "Inbox", unread: false, starred: false, initials: "S", avatar: "peach",
-  },
-  {
-    id: 8, sender: "Elena Rossi", address: "elena@studio-rosso.it", subject: "Could you take a look at this?",
-    preview: "I have a first pass ready and would love your honest take before I send it to…",
-    body: "I have a first pass ready and would love your honest take before I send it to the wider group. No rush — whenever you have a minute.",
-    date: "Mon", category: "Primary", folder: "Inbox", unread: false, starred: false, initials: "ER", avatar: "rose",
-  },
-  {
-    id: 9, sender: "The Daily Edit", address: "editor@dailyedit.news", subject: "Monday, in a few good reads",
-    preview: "The stories worth a little of your time today, hand-picked by our editors.",
-    body: "The stories worth a little of your time today, hand-picked by our editors. Here's to a curious week.",
-    date: "Sun", category: "Promotions", folder: "Inbox", unread: false, starred: false, initials: "D", avatar: "mint",
-  },
-];
-
 const folders: { name: Folder; icon: typeof Inbox }[] = [
   { name: "Inbox", icon: Inbox },
   { name: "Starred", icon: Star },
@@ -108,19 +53,94 @@ const folders: { name: Folder; icon: typeof Inbox }[] = [
 ];
 
 const categories: Category[] = ["Primary", "Updates", "Promotions"];
+const apiFolders: Record<string, Folder> = {
+  inbox: "Inbox",
+  sent: "Sent",
+  drafts: "Drafts",
+  archive: "Archive",
+  trash: "Trash",
+};
+const avatarColors = ["lilac", "peach", "mint", "ink", "butter", "slate", "rose", "blue"];
+
+function mapMailItem(item: MailItem, index: number): Message {
+  const folder = apiFolders[item.folder.toLowerCase()];
+  if (!folder) {
+    throw new Error(`Unsupported mailbox folder returned by the backend: ${item.folder}`);
+  }
+
+  const senderLocalPart = item.sender.split("@")[0];
+  const senderParts = senderLocalPart.split(/[.\s_-]+/).filter(Boolean);
+  const initials = (senderParts.length > 1
+    ? senderParts.slice(0, 2).map((part) => part[0]).join("")
+    : senderLocalPart.slice(0, 2)).toUpperCase() || "?";
+  const sentAt = new Date(item.sent_at);
+
+  return {
+    id: item.email_id,
+    sender: item.sender,
+    address: item.sender,
+    subject: item.subject,
+    preview: item.body,
+    body: item.body,
+    date: Number.isNaN(sentAt.getTime())
+      ? item.sent_at
+      : sentAt.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }),
+    category: "Primary",
+    folder,
+    unread: false,
+    starred: false,
+    initials,
+    avatar: avatarColors[index % avatarColors.length],
+  };
+}
 
 export function GmailApp({ windowId }: { windowId: string }) {
-  const [messages, setMessages] = useState(initialMessages);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [folder, setFolder] = useState<Folder>("Inbox");
   const [category, setCategory] = useState<Category>("Primary");
   const [query, setQuery] = useState("");
-  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [openedMessage, setOpenedMessage] = useState<Message | null>(null);
   const [composeOpen, setComposeOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [recipient, setRecipient] = useState("");
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
+  const [mailboxState, setMailboxState] = useState<"loading" | "ready" | "error">("loading");
+  const [mailboxError, setMailboxError] = useState<string | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const mailboxRequestRef = useRef<ReturnType<typeof latchApi.getMail> | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setMailboxState("loading");
+    setMailboxError(null);
+
+    const request = mailboxRequestRef.current ?? latchApi.getMail();
+    mailboxRequestRef.current = request;
+    void request
+      .then(({ emails }) => {
+        if (!active) return;
+        const loadedMessages = emails.map(mapMailItem);
+        setMessages((current) => [
+          ...loadedMessages,
+          ...current.filter((message) => message.id.startsWith("local-compose-")),
+        ]);
+        setMailboxState("ready");
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        setMailboxError(error instanceof Error ? error.message : "The mailbox request failed.");
+        setMailboxState("error");
+      })
+      .finally(() => {
+        if (mailboxRequestRef.current === request) mailboxRequestRef.current = null;
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [loadAttempt]);
 
   const unreadCount = messages.filter((message) => message.folder === "Inbox" && message.unread).length;
   const visibleMessages = useMemo(() => {
@@ -155,7 +175,11 @@ export function GmailApp({ windowId }: { windowId: string }) {
     setSelectedIds([]);
   }
 
-  function toggleSelected(id: number) {
+  function retryMailboxLoad() {
+    setLoadAttempt((current) => current + 1);
+  }
+
+  function toggleSelected(id: string) {
     setSelectedIds((current) => current.includes(id) ? current.filter((selectedId) => selectedId !== id) : [...current, id]);
   }
 
@@ -163,7 +187,7 @@ export function GmailApp({ windowId }: { windowId: string }) {
     setSelectedIds(allVisibleSelected ? [] : visibleMessages.map((message) => message.id));
   }
 
-  function toggleStar(id: number) {
+  function toggleStar(id: string) {
     setMessages((current) => current.map((message) => message.id === id ? { ...message, starred: !message.starred } : message));
   }
 
@@ -185,7 +209,7 @@ export function GmailApp({ windowId }: { windowId: string }) {
     event.preventDefault();
     if (!recipient.trim() || !subject.trim()) return;
     const newMessage: Message = {
-      id: Date.now(),
+      id: `local-compose-${Date.now()}`,
       sender: "You",
       address: recipient,
       subject,
@@ -257,7 +281,24 @@ export function GmailApp({ windowId }: { windowId: string }) {
             <span className="gmail-demo-status"><i /> Local demo</span>
           </div>
 
-          {openedMessage ? (
+          {mailboxState === "loading" ? (
+            <section className="gmail-inbox" aria-busy="true">
+              <div className="gmail-empty gmail-mailbox-state" role="status">
+                <Inbox size={25} />
+                <strong>Loading mailbox</strong>
+                <span>Fetching messages from LATCH.</span>
+              </div>
+            </section>
+          ) : mailboxState === "error" ? (
+            <section className="gmail-inbox">
+              <div className="gmail-empty gmail-mailbox-state" role="alert">
+                <Inbox size={25} />
+                <strong>Couldn’t load your mailbox</strong>
+                <span>{mailboxError}</span>
+                <button onClick={retryMailboxLoad}>Try again</button>
+              </div>
+            </section>
+          ) : openedMessage ? (
             <section className="gmail-message-view">
               <div className="gmail-toolbar">
                 <button className="gmail-icon-button" onClick={() => setOpenedMessage(null)} aria-label="Back to messages"><ArrowLeft size={17} /></button>
@@ -292,7 +333,7 @@ export function GmailApp({ windowId }: { windowId: string }) {
                   </>
                 ) : (
                   <>
-                    <button className="gmail-icon-button" onClick={() => { setMessages(initialMessages); setSelectedIds([]); }} aria-label="Reset demo mailbox"><RefreshCw size={15} /></button>
+                    <button className="gmail-icon-button" onClick={retryMailboxLoad} aria-label="Refresh mailbox"><RefreshCw size={15} /></button>
                     <button className="gmail-icon-button" aria-label="More inbox actions"><MoreHorizontal size={17} /></button>
                   </>
                 )}
@@ -321,7 +362,13 @@ export function GmailApp({ windowId }: { windowId: string }) {
                     <time className="gmail-row-date">{message.date}</time>
                   </div>
                 ))}
-                {visibleMessages.length === 0 && <div className="gmail-empty"><Inbox size={25} /><strong>No messages here</strong><span>Try another folder or search.</span></div>}
+                {visibleMessages.length === 0 && (
+                  <div className="gmail-empty">
+                    <Inbox size={25} />
+                    <strong>{messages.length === 0 ? "Your mailbox is empty" : "No messages here"}</strong>
+                    <span>{messages.length === 0 ? "There are no messages in this mailbox yet." : "Try another folder or search."}</span>
+                  </div>
+                )}
               </div>
               <footer className="gmail-list-footer">You’re all caught up <span>✦</span></footer>
             </section>

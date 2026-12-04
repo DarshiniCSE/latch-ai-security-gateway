@@ -112,6 +112,9 @@
 .gmail-empty { min-height: 145px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #91a0b0; }
 .gmail-empty strong { color: #586879; font-size: 10px; }
 .gmail-empty span { color: #9ba6b1; font-size: 9px; }
+.gmail-mailbox-state { padding: 18px; text-align: center; }
+.gmail-mailbox-state button { margin-top: 5px; padding: 6px 12px; border: 1px solid #dfe6ed; border-radius: 6px; background: #fff; color: #536f9f; font-size: 9px; }
+.gmail-mailbox-state button:hover { border-color: #b7c8e8; background: #f7f9fc; }
 .gmail-list-footer { padding: 13px 8px 5px; color: #a3acb5; text-align: center; font-size: 8px; }
 .gmail-list-footer span { margin-left: 3px; color: #d3a771; }
 

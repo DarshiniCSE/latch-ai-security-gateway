@@ -129,12 +129,15 @@ export interface DashboardSummary {
 
 export interface MailItem {
   email_id: string;
+  organisation_id: string;
+  owner_employee_id: string;
   folder: string;
   sender: string;
   recipients: string[];
+  cc: string[];
   subject: string;
   body: string;
-  attachment_name?: string | null;
+  attachment_file_id: string | null;
   contains_injection: boolean;
   sent_at: string;
 }
