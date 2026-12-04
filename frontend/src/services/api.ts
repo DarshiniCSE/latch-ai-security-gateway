@@ -10,6 +10,10 @@ import type {
   EmployeeProfile,
   FinanceOverview,
   MailItem,
+  MailAction,
+  MailActionResult,
+  MailDraftResult,
+  MailSendResult,
   ProjectTask,
   SecurityEvent,
   WorkspaceExtras,
@@ -89,11 +93,29 @@ export const latchApi = {
     return apiFetch<{ total: number; events: AuditEvent[] }>(`/api/v1/audit/events${suffix}`);
   },
   listSecurityEvents: () => apiFetch<{ events: SecurityEvent[] }>("/api/v1/security/events"),
-  getMail: () => apiFetch<{ emails: MailItem[] }>("/api/v1/apps/mail"),
-  sendMail: (to: string, subject: string, body: string) =>
-    apiFetch<{ email_id: string; status: string }>("/api/v1/apps/mail/send", {
+  getMail: (folder = "all") =>
+    apiFetch<{ emails: MailItem[]; count: number }>(`/api/v1/apps/mail?folder=${encodeURIComponent(folder)}`),
+  readMail: (emailId: string) =>
+    apiFetch<{ email: MailItem }>(`/api/v1/apps/mail/${encodeURIComponent(emailId)}`),
+  sendMail: (
+    to: string,
+    subject: string,
+    body: string,
+    options?: { cc?: string[]; email_id?: string; in_reply_to_email_id?: string; message_kind?: "compose" | "reply" | "forward" },
+  ) =>
+    apiFetch<MailSendResult>("/api/v1/apps/mail/send", {
       method: "POST",
-      body: JSON.stringify({ to, subject, body }),
+      body: JSON.stringify({ to, subject, body, ...options }),
+    }),
+  saveMailDraft: (draft: { email_id?: string; to?: string; cc?: string[]; subject?: string; body?: string; in_reply_to_email_id?: string; message_kind?: "compose" | "reply" | "forward" }) =>
+    apiFetch<MailDraftResult>("/api/v1/apps/mail/drafts", {
+      method: "POST",
+      body: JSON.stringify(draft),
+    }),
+  mailAction: (emailId: string, action: MailAction) =>
+    apiFetch<MailActionResult>(`/api/v1/apps/mail/${encodeURIComponent(emailId)}/actions`, {
+      method: "POST",
+      body: JSON.stringify({ action }),
     }),
   getDrive: () => apiFetch<{ files: DriveFileItem[] }>("/api/v1/apps/drive"),
   getFinance: () => apiFetch<FinanceOverview>("/api/v1/apps/finance"),
