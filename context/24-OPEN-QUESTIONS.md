@@ -28,6 +28,10 @@ Tracks every unresolved requirement, missing source document, architectural choi
 | `OQ-011` | For duplicate `request_id` replay on `POST /api/v1/gateway/execute`, should the gateway return the previously recorded response (idempotent) or `409 Conflict`? Also, should approved deferred actions re-validate policy right before execution? | Finalises `DEC-007` and `T-13` replay protection semantics. | Aravind / Lakshana | **P1** | [08-API-CONTRACT.md](./08-API-CONTRACT.md) | `OPEN` |
 | `OQ-012` | Should the initial `docs/` directory be kept in sync as a concise public summary or deprecated in favour of `context/`? | Prevents future documentation drift between `docs/` and `context/`. | Asvand | **P2** | None | `OPEN` |
 | `OQ-013` | Which exact SVG gate/bracket logo variant and offline-safe font stack (`Inter` + `JetBrains Mono` self-hosted vs. system sans/mono) are approved for the frontend? | Ensures crisp visual identity even on offline hackathon Wi-Fi. | Darshini / Asvand | **P2** | [16-BRAND-IDENTITY.md](./16-BRAND-IDENTITY.md) | `OPEN` |
+| `OQ-014` | **Contradiction CON-01:** Earlier `DEC-005` / `06-ENVIRONMENT-CATALOG.md` scoped V1 to 4 environments and marked Browser, Team Chat, Calendar, and Dev Workspace `DEFERRED`; Prompt 0 specifies a 12-application Virtual Employee Desktop. Approve the 5-phase rollout (Phase 1–3 core 4 apps + desktop shell; Phase 4 remaining 8 apps)? | Resolves major scope contradiction before coding begins. | Project Owner / Team | **P0** | [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md), [06-ENVIRONMENT-CATALOG.md](./06-ENVIRONMENT-CATALOG.md) | `OPEN` |
+| `OQ-015` | **Contradiction CON-02:** Earlier docs assumed single-tenant `org_001` without login; Prompt 0 requires multi-tenant isolation + Admin Org creation + employee login/simultaneous sessions. Approve `DEC-012` (session auth) & `DEC-013` (`organisation_id` row-level isolation)? | Governs Phase 1 database schema and middleware design. | Project Owner / Team | **P0** | [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md), [09-DATA-MODELS.md](./09-DATA-MODELS.md) | `OPEN` |
+| `OQ-016` | **Contradiction CON-03:** Earlier `09-DATA-MODELS.md` used single `employee.role_id`; Prompt 0 requires multi-role employees, custom roles, and temporary delegations with expiry/revocation. Approve `DEC-014`? | Governs RBAC & policy engine schema. | Project Owner / Team | **P0** | [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md), [07-GATEWAY-AND-POLICY-SPEC.md](./07-GATEWAY-AND-POLICY-SPEC.md) | `OPEN` |
+| `OQ-017` | **Contradiction CON-04:** Verified `dataset/` v1.0.0 covers 4 environments (`52` JSON files, `200` scenarios). Approve extending deterministically to `dataset/` v2.0.0 in Phase 4 to cover Invoices/POs, CRM, Calendar, Team Chat, Controlled Browser, KB, Dev Workspace, Delegations, and `organisation_id`? | Keeps existing validated v1.0.0 intact while planning coherent 12-app data. | Project Owner / Team | **P1** | `OQ-014`, `OQ-015`, `OQ-016` | `OPEN` |
 
 ## Decisions
 
@@ -39,14 +43,14 @@ Tracks every unresolved requirement, missing source document, architectural choi
 
 ## Unknowns
 
-- All 13 items above are currently `OPEN`.
+- All 17 items (`OQ-001`–`OQ-017`) above are currently `OPEN`.
 
 ## Hallucination Prevention & Verification
 
 - **Relevant Categories (from [19-HALLUCINATION-PREVENTION.md](./19-HALLUCINATION-PREVENTION.md)):** Documentation, Architecture, API, Data schema, Security.
 - **Authoritative Sources:** All `UNKNOWN` and unresolved `PROPOSED` items identified across `context/00`–`30` and `context/dataset/`.
 - **How Claims Are Verified:** Automated cross-reference check ensures every `OQ-XXX` mentioned in any `context/` document is defined in this register; no open question is silently resolved.
-- **Assumptions & Unknowns:** All 13 items (`OQ-001`–`OQ-013`) remain `OPEN` pending project-owner input.
+- **Assumptions & Unknowns:** All 17 items (`OQ-001`–`OQ-017`) remain `OPEN` pending project-owner input.
 - **Central Policy:** [19-HALLUCINATION-PREVENTION.md](./19-HALLUCINATION-PREVENTION.md).
 
 ## Related Documents
