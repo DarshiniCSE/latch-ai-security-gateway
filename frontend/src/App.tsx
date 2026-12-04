@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { LatchAgentApp } from "./components/LatchAgentApp";
 import { SimulatedApps } from "./components/SimulatedApps";
+import { DesktopShell } from "./desktop/components/DesktopShell";
 import { latchApi, setSessionCredentials } from "./services/api";
 import type {
   AgentRecord,
@@ -38,7 +39,7 @@ const EXTRA_APPS: Array<{ id: AppId; label: string }> = [
   { id: "dev", label: "Developer Workspace" },
 ];
 
-export function App() {
+function ClassicWorkspace({ onReturnToDesktop }: { onReturnToDesktop: () => void }) {
   const [activeApp, setActiveApp] = useState<AppId>("latch");
   const [backendHealthy, setBackendHealthy] = useState(false);
   const [employees, setEmployees] = useState<EmployeeProfile[]>([]);
@@ -169,6 +170,10 @@ export function App() {
             </select>
           </div>
 
+          <button className="btn" onClick={onReturnToDesktop}>
+            Desktop OS
+          </button>
+
           <button
             className="btn"
             onClick={async () => {
@@ -246,6 +251,16 @@ export function App() {
       </div>
     </div>
   );
+}
+
+export function App() {
+  const [workspaceMode, setWorkspaceMode] = useState<"desktop" | "classic">("desktop");
+
+  if (workspaceMode === "classic") {
+    return <ClassicWorkspace onReturnToDesktop={() => setWorkspaceMode("desktop")} />;
+  }
+
+  return <DesktopShell onSwitchToClassic={() => setWorkspaceMode("classic")} />;
 }
 
 export default App;

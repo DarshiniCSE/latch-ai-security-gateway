@@ -602,14 +602,14 @@ tr.clickable:hover td {
   color: #bfdbfe;
 }
 
-/* Forensic Slide-over Drawer */
+/* Forensic Slide-over Drawer (aligned with DESKTOP_Z_INDEX.MODAL_OVERLAY = 1200) */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(2, 6, 23, 0.72);
   display: flex;
   justify-content: flex-end;
-  z-index: 50;
+  z-index: 1200;
 }
 
 .drawer-panel {
