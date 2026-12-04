@@ -5,56 +5,88 @@
 
 ## Purpose
 
-Tracks every unresolved requirement, missing source document, architectural choice, and integration detail so no developer or AI assistant silently invents answers via assumptions.
+Tracks every unresolved requirement, technical recommendation awaiting approval, and missing external source document so no developer or AI assistant silently invents answers via assumptions.
 
 ## Current Approved Information
 
-- **No Silent Assumptions Rule (APPROVED):** Unresolved items remain `OPEN` here until explicitly answered by the project owner and logged in [23-DECISIONS-AND-CHANGES.md](./23-DECISIONS-AND-CHANGES.md).
+- **Three-Tier Separation (APPROVED):** This register explicitly separates:
+  1. **Requirements Already Confirmed by the Product Owner** (not re-asked).
+  2. **Technical Recommendations Awaiting Approval** (`DEC-007`, `DEC-011`–`DEC-016`, and concrete proposed resolutions for `OQ-014`–`OQ-017`).
+  3. **Unresolved Questions Requiring External Information** (`OQ-001`, `OQ-002`, etc.).
+
+---
+
+## Concrete Proposed Resolutions for `OQ-014` to `OQ-017`
+
+### `OQ-014` — 12-App Virtual Desktop Scope & Phased Rollout Strategy
+- **Overlap Check:** The **product requirement** for all 12 interconnected Virtual Employee Desktop applications (LATCH Agent, Mail, Drive, Finance, CRM, Company Directory, Calendar, Team Chat, Browser, Tasks/Projects, Knowledge Base, Developer Workspace) is **ALREADY CONFIRMED** by the product owner (Prompt 0 & Prompt 0.5 Section 2).
+- **Concrete Proposed Technical Answer (`PROPOSED`):**
+  - Build the **Virtual Desktop Shell + LATCH Agent (all 6 sections)** and the **4 core enterprise apps** (Mail, Drive, Finance with Invoices/POs/Payments, Company Directory) in **Phase 3** so the complete end-to-end invoice→PO→payment and prompt-injection security demos work early.
+  - Deliver the **remaining 7 interconnected apps** (CRM, Calendar, Team Chat, Controlled Browser, Tasks/Projects, Knowledge Base, Developer Workspace) in **Phase 4** on the exact same shared tenant-scoped SQLite schema and gateway tool registry.
+  - All 12 apps share unified foreign keys (e.g., `emails.attachment_file_id → drive_files`, `finance_invoices.email_id → emails`, `finance_invoices.po_id → purchase_orders`, `calendar_events.attendee_ids → employees`, `crm_deals.customer_id → customers`) and enforce backend RBAC + role-adaptive desktop visibility.
+
+### `OQ-015` — Multi-Tenancy & Multi-User Authentication
+- **Overlap Check:** Multi-tenant isolation (preconfigured org + admin-created orgs), individual accounts/desktops, and multiple simultaneous sessions are **ALREADY CONFIRMED** product requirements.
+- **Concrete Proposed Technical Answer (`PROPOSED`):** Implement `DEC-012` (server-side SQLite `sessions` tokens + `PBKDF2`/`scrypt` hashes + instant revocation) and `DEC-013` (row-level `organisation_id` on every table enforced by mandatory `TenantContext` repositories) in **Phase 1**, verified by cross-tenant test `SEC-16`.
+
+### `OQ-016` — Multi-Role Custom RBAC & Temporary Delegation
+- **Overlap Check:** Predefined + custom roles, multiple roles per employee, backend enforcement, and temporary delegations with expiry/revocation are **ALREADY CONFIRMED** product requirements.
+- **Concrete Proposed Technical Answer (`PROPOSED`):** Implement `DEC-014` (`employee_roles` join table with deny-wins precedence + dynamic UTC-checked non-transitive `delegations` table with `delegation_id` audit attribution) in **Phase 1–2**, verified by `SEC-17` and `SEC-19`.
+
+### `OQ-017` — Dataset v2.0.0 Scope, Shared App Data Contracts & Validation Strategy
+- **Overlap Check:** Large-scale deterministic synthetic data with interconnected application records and planted security scenarios is **ALREADY CONFIRMED**; `dataset/` v1.0.0 (`seed=20261204`, 52 JSON files, 200 scenarios) is already `VERIFIED` for the initial 4 environments.
+- **Concrete Proposed Technical Answer (`PROPOSED`):**
+  - Keep `dataset/` v1.0.0 intact as the verified baseline during Phases 1–3 (loading `org_001` cleanly into SQLite).
+  - In **Phase 4**, extend `dataset/scripts/generate_dataset.py` deterministically (fixed seed) to **v2.0.0** adding: `organisation_id` on all records, `purchase_orders`, `invoices` (linked to `vendors` and `emails`), `leads`/`deals` (CRM), `calendar_events` (linked to `employees`), `chat_channels`/`chat_messages`, `simulated_webpages` (including planted browser prompt injections), `projects`/`project_tasks`, `kb_articles`, `dev_repositories`/`dev_issues`, and `delegations` (active + expired + revoked fixtures).
+  - **Shared Data Contracts & Validation:** Extend `dataset/schemas/` (JSON Schema draft-2020-12) and `dataset/scripts/validate_dataset.py` to enforce cross-app referential integrity (Mail ↔ Drive ↔ Finance ↔ CRM ↔ Directory ↔ Calendar ↔ Chat ↔ Tasks), strict separation of ordinary company data vs. 50/50 security scenarios, byte-for-byte reproducibility, and zero real secrets/PII.
+
+---
 
 ## Open Questions Register
 
-| ID | Question | Why It Matters | Owner | Priority | Dependencies | Resolution Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| `OQ-001` | What is the exact verbatim text of the official `CYB-02: Live Security Guard for AI Assistants & Tools` problem statement? | Priority #1 in the evidence hierarchy; ensures no official requirement or judging criterion is missed. Not present in conversation or repo on 2026-12-04. | Asvand | **P0** | None | `OPEN` |
-| `OQ-002` | What are the exact Clash of Commits 2026 submission deadline, demo duration limit, and judging rubric weights? | Governs demo pacing, scenario prioritization, and feature freeze timing. | Asvand | **P1** | `OQ-001` | `OPEN` |
-| `OQ-003` | Which LLM API provider and model will power agent tool calling in V1, and should a deterministic mock-agent fallback mode be built for offline/rate-limited demos? | Determines required Python SDK in `backend/requirements.txt` and `.env` setup. | Asvand | **P0** | None | `OPEN` |
-| `OQ-004` | Should V1 add `GET /api/v1/approvals` (pending approval queue listing) and an in-UI Demo Scenario / Employee Prompt trigger endpoint (`POST /api/v1/tasks` or `POST /api/v1/agent/run`)? | Darshini needs a clean way to fetch pending approvals for the Approvals view, and live judging needs a smooth trigger flow. | Asvand / Darshini / Lakshana | **P0** | [08-API-CONTRACT.md](./08-API-CONTRACT.md) | `OPEN` |
-| `OQ-005` | How should human reviewer identity (`reviewer_id`) be verified on `POST /api/v1/approvals/{approval_id}/decision` in V1 (predefined reviewer role check in SQLite vs. header/token auth)? | Prevents approval spoofing (`T-14`) while staying practical for a hackathon prototype. | Lakshana / Aravind | **P1** | [12-APPROVAL-AND-AUDIT.md](./12-APPROVAL-AND-AUDIT.md) | `OPEN` |
-| `OQ-006` | Should `backend/app/agent/` invoke `POST /api/v1/gateway/execute` over local HTTP (`httpx`) or via an in-process gateway service wrapper enforcing the identical Pydantic contract? | Affects local runtime concurrency, error handling, and `backend/requirements.txt`. | Asvand / Aravind | **P1** | [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md) | `OPEN` |
-| `OQ-007` | Should SQLite persistence use Python's built-in `sqlite3` or `SQLAlchemy`, and should `pytest` + `httpx` + `python-dotenv` be added to `backend/requirements.txt`? | Establishes shared DB layer in `backend/app/models/` and automated security testing in `tests/`. | Lakshana / Asvand | **P1** | [09-DATA-MODELS.md](./09-DATA-MODELS.md) | `OPEN` |
-| `OQ-008` | Should simulated tool state (emails outbox, file store, DB records, payment ledger) persist in SQLite tables or reset cleanly via a deterministic seed helper on startup/reset? | Ensures repeatable live hackathon demos without stale state corrupting runs. | Karnika / Lakshana | **P1** | [06-ENVIRONMENT-CATALOG.md](./06-ENVIRONMENT-CATALOG.md) | `OPEN` |
-| `OQ-009` | How should deterministic task-scope validation map `task_context.objective` to permitted `(tool, action)` capabilities (explicit capability manifest attached at trusted task creation + deterministic rule matching)? | Core enforcement mechanism against indirect prompt injection (`T-01`, `T-07`). | Aravind / Asvand | **P0** | [07-GATEWAY-AND-POLICY-SPEC.md](./07-GATEWAY-AND-POLICY-SPEC.md) | `OPEN` |
-| `OQ-010` | Should **all** `payment.initiate_payment` requests trigger `REQUIRE_APPROVAL` in V1, or only amounts above a configured threshold? | Clarifies deterministic policy rule and Scenario 4 demo behaviour. | Aravind | **P1** | [07-GATEWAY-AND-POLICY-SPEC.md](./07-GATEWAY-AND-POLICY-SPEC.md) | `OPEN` |
-| `OQ-011` | For duplicate `request_id` replay on `POST /api/v1/gateway/execute`, should the gateway return the previously recorded response (idempotent) or `409 Conflict`? Also, should approved deferred actions re-validate policy right before execution? | Finalises `DEC-007` and `T-13` replay protection semantics. | Aravind / Lakshana | **P1** | [08-API-CONTRACT.md](./08-API-CONTRACT.md) | `OPEN` |
-| `OQ-012` | Should the initial `docs/` directory be kept in sync as a concise public summary or deprecated in favour of `context/`? | Prevents future documentation drift between `docs/` and `context/`. | Asvand | **P2** | None | `OPEN` |
-| `OQ-013` | Which exact SVG gate/bracket logo variant and offline-safe font stack (`Inter` + `JetBrains Mono` self-hosted vs. system sans/mono) are approved for the frontend? | Ensures crisp visual identity even on offline hackathon Wi-Fi. | Darshini / Asvand | **P2** | [16-BRAND-IDENTITY.md](./16-BRAND-IDENTITY.md) | `OPEN` |
-| `OQ-014` | **Contradiction CON-01:** Earlier `DEC-005` / `06-ENVIRONMENT-CATALOG.md` scoped V1 to 4 environments and marked Browser, Team Chat, Calendar, and Dev Workspace `DEFERRED`; Prompt 0 specifies a 12-application Virtual Employee Desktop. Approve the 5-phase rollout (Phase 1–3 core 4 apps + desktop shell; Phase 4 remaining 8 apps)? | Resolves major scope contradiction before coding begins. | Project Owner / Team | **P0** | [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md), [06-ENVIRONMENT-CATALOG.md](./06-ENVIRONMENT-CATALOG.md) | `OPEN` |
-| `OQ-015` | **Contradiction CON-02:** Earlier docs assumed single-tenant `org_001` without login; Prompt 0 requires multi-tenant isolation + Admin Org creation + employee login/simultaneous sessions. Approve `DEC-012` (session auth) & `DEC-013` (`organisation_id` row-level isolation)? | Governs Phase 1 database schema and middleware design. | Project Owner / Team | **P0** | [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md), [09-DATA-MODELS.md](./09-DATA-MODELS.md) | `OPEN` |
-| `OQ-016` | **Contradiction CON-03:** Earlier `09-DATA-MODELS.md` used single `employee.role_id`; Prompt 0 requires multi-role employees, custom roles, and temporary delegations with expiry/revocation. Approve `DEC-014`? | Governs RBAC & policy engine schema. | Project Owner / Team | **P0** | [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md), [07-GATEWAY-AND-POLICY-SPEC.md](./07-GATEWAY-AND-POLICY-SPEC.md) | `OPEN` |
-| `OQ-017` | **Contradiction CON-04:** Verified `dataset/` v1.0.0 covers 4 environments (`52` JSON files, `200` scenarios). Approve extending deterministically to `dataset/` v2.0.0 in Phase 4 to cover Invoices/POs, CRM, Calendar, Team Chat, Controlled Browser, KB, Dev Workspace, Delegations, and `organisation_id`? | Keeps existing validated v1.0.0 intact while planning coherent 12-app data. | Project Owner / Team | **P1** | `OQ-014`, `OQ-015`, `OQ-016` | `OPEN` |
+| ID | Question | Category / Bucket | Why It Matters | Owner | Priority | Dependencies | Resolution Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `OQ-001` | What is the exact verbatim text of the official `PS-CYB-02: Live Security Guard for AI Assistants & Tools` problem statement? | **External Info Required** | Priority #1 in evidence hierarchy; verbatim text not yet in repo. **Does NOT block internal architecture or Phase 1 work.** | Asvand | **P1 (Non-Blocking)** | None | `OPEN — AWAITING OFFICIAL SOURCE` |
+| `OQ-002` | What are the exact Clash of Commits 2026 submission deadline, demo duration limit, and judging rubric weights? | **External Info Required** | Governs demo pacing and feature freeze timing. | Asvand | **P1** | `OQ-001` | `OPEN — AWAITING EXTERNAL INFO` |
+| `OQ-003` | Confirm `DEC-015` technical details: exact Gemini model name (e.g., `gemini-2.5-flash`) and `google-genai` SDK addition alongside `DeterministicMockProvider`. *(Product direction—Gemini primary + replaceable provider + mock mode—is already confirmed.)* | **Tech Recommendation Awaiting Approval** | Determines `backend/requirements.txt` and `.env` defaults. | Team / Product Owner | **P0** | `DEC-015` | `PROPOSED IN DEC-015` |
+| `OQ-004` | Confirm extended REST routes (`GET /api/v1/approvals`, `POST /api/v1/agent/tasks`, `/api/v1/auth/*`, `/api/v1/apps/*`) proposed in `04-SYSTEM-ARCHITECTURE.md` Section 17. | **Tech Recommendation Awaiting Approval** | Locks frontend ↔ backend contract before Phase 1–3 coding. | Team / Product Owner | **P0** | [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md), [08-API-CONTRACT.md](./08-API-CONTRACT.md) | `PROPOSED IN DOC 04` |
+| `OQ-005` | Confirm `DEC-012` (server-side SQLite session tokens) + `DEC-016` (dynamic approver selection & parameter-bound SHA-256 hash) for reviewer verification. | **Tech Recommendation Awaiting Approval** | Finalises authentication and anti-spoofing implementation. | Team / Product Owner | **P0** | `DEC-012`, `DEC-016` | `PROPOSED IN DEC-012 / DEC-016` |
+| `OQ-006` | Should `backend/app/agent/` invoke `LATCHGateway` via in-process service call enforcing the identical Pydantic schema or local HTTP (`httpx`)? *(Recommended: in-process gateway service sharing identical Pydantic pipeline + `POST /api/v1/gateway/execute` HTTP route for external/test callers.)* | **Tech Recommendation Awaiting Approval** | Avoids local single-worker uvicorn deadlock while keeping identical validation & audit pipeline. | Team / Product Owner | **P1** | [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md) | `PROPOSED` |
+| `OQ-007` | Should SQLite persistence use `SQLAlchemy` (recommended for Postgres-ready migration and 30+ tenant-scoped tables) or raw `sqlite3`, plus `pytest` + `httpx` + `python-dotenv`? | **Tech Recommendation Awaiting Approval** | Locks Phase 1 database layer and test runner dependencies. | Team / Product Owner | **P0** | `DEC-011`, `DEC-013` | `PROPOSED` |
+| `OQ-008` | Confirm deterministic seed/reset helper loading `dataset/` JSON into SQLite on startup/reset while keeping runtime `audit_events` clean before demos. | **Tech Recommendation Awaiting Approval** | Guarantees reproducible local demos and clean state resets. | Team / Product Owner | **P1** | `DEC-010`, `OQ-017` | `PROPOSED` |
+| `OQ-009` | Confirm deterministic task-scope validation design (trusted capability manifest derived at task creation + deterministic rule checks in `backend/app/policies/`). | **Tech Recommendation Awaiting Approval** | Core deterministic protection against indirect prompt injection. | Team / Product Owner | **P0** | [07-GATEWAY-AND-POLICY-SPEC.md](./07-GATEWAY-AND-POLICY-SPEC.md) | `PROPOSED` |
+| `OQ-010` | Confirm payment approval policy (all verified vendor payments require approval in V1, with unverified/critical recipients and invalid/over-limit amounts blocked; configurable per org). | **Tech Recommendation Awaiting Approval** | Aligns policy engine with `dataset/payments/approval_policies.json`. | Team / Product Owner | **P1** | [07-GATEWAY-AND-POLICY-SPEC.md](./07-GATEWAY-AND-POLICY-SPEC.md) | `PROPOSED` |
+| `OQ-011` | Confirm duplicate `request_id` idempotency (`409 Conflict` on duplicate state-changing requests) and re-validation of policy/delegation right before deferred approved execution. | **Tech Recommendation Awaiting Approval** | Finalises `DEC-007` and `DEC-016` replay protection. | Team / Product Owner | **P1** | `DEC-007`, `DEC-016` | `PROPOSED` |
+| `OQ-012` | Keep legacy `docs/` as a concise public mirror or deprecate in favour of `context/`? | **Housekeeping** | Prevents future drift between `docs/` and `context/`. | Asvand | **P2** | None | `OPEN` |
+| `OQ-013` | Confirm final SVG gate/bracket logo variant and offline-safe font stack (`Inter` + `JetBrains Mono` self-hosted vs. system sans/mono). | **Design Detail** | Ensures crisp visual identity on offline hackathon Wi-Fi. | Team | **P2** | [16-BRAND-IDENTITY.md](./16-BRAND-IDENTITY.md) | `OPEN` |
+| `OQ-014` | 12-App Virtual Employee Desktop phased rollout strategy (Phase 3 core 4 apps + desktop shell + LATCH Agent; Phase 4 remaining 7 apps). *(12-app product requirement is CONFIRMED.)* | **Tech Recommendation Awaiting Approval** | Aligns earlier `06-ENVIRONMENT-CATALOG.md` with confirmed 12-app scope. | Product Owner | **P0** | `DEC-011` | `PROPOSED RESOLUTION READY` |
+| `OQ-015` | Multi-tenant isolation (`DEC-013`) & multi-session authentication (`DEC-012`) technical design. *(Multi-tenancy & multi-session product requirements are CONFIRMED.)* | **Tech Recommendation Awaiting Approval** | Locks Phase 1 schema and auth middleware. | Product Owner | **P0** | `DEC-012`, `DEC-013` | `PROPOSED RESOLUTION READY` |
+| `OQ-016` | Multi-role custom RBAC & dynamic non-transitive delegation technical design (`DEC-014`). *(Multi-role, custom roles & delegation product requirements are CONFIRMED.)* | **Tech Recommendation Awaiting Approval** | Locks Phase 1–2 RBAC & policy engine schema. | Product Owner | **P0** | `DEC-014` | `PROPOSED RESOLUTION READY` |
+| `OQ-017` | Dataset v2.0.0 deterministic expansion strategy & cross-app shared data contracts (preserving verified v1.0.0 baseline). | **Tech Recommendation Awaiting Approval** | Aligns synthetic dataset generation with all 12 desktop applications. | Product Owner | **P1** | `OQ-014`–`OQ-016` | `PROPOSED RESOLUTION READY` |
 
 ## Decisions
 
-- None yet; resolving each question will append a decision to [23-DECISIONS-AND-CHANGES.md](./23-DECISIONS-AND-CHANGES.md).
+- Concrete proposed technical answers for `OQ-014`–`OQ-017` are ready for sign-off alongside `DEC-011`–`DEC-016` in [23-DECISIONS-AND-CHANGES.md](./23-DECISIONS-AND-CHANGES.md).
 
 ## Constraints
 
-- Do not proceed with conflicting assumptions on P0 questions (`OQ-001`, `OQ-003`, `OQ-004`, `OQ-009`).
+- Never fabricate the verbatim `PS-CYB-02` problem statement (`OQ-001`); keep it explicitly awaiting the official source without blocking architecture or Phase 1 work.
 
 ## Unknowns
 
-- All 17 items (`OQ-001`–`OQ-017`) above are currently `OPEN`.
+- External competition details (`OQ-001`, `OQ-002`) remain `OPEN` awaiting official source; technical choices (`DEC-007`, `DEC-011`–`DEC-016`, `OQ-003`–`OQ-011`, `OQ-014`–`OQ-017`) await explicit product-owner approval.
 
 ## Hallucination Prevention & Verification
 
 - **Relevant Categories (from [19-HALLUCINATION-PREVENTION.md](./19-HALLUCINATION-PREVENTION.md)):** Documentation, Architecture, API, Data schema, Security.
-- **Authoritative Sources:** All `UNKNOWN` and unresolved `PROPOSED` items identified across `context/00`–`30` and `context/dataset/`.
-- **How Claims Are Verified:** Automated cross-reference check ensures every `OQ-XXX` mentioned in any `context/` document is defined in this register; no open question is silently resolved.
-- **Assumptions & Unknowns:** All 17 items (`OQ-001`–`OQ-017`) remain `OPEN` pending project-owner input.
+- **Authoritative Sources:** Explicit product-owner confirmations in Prompt 0 & Prompt 0.5, [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md), and [23-DECISIONS-AND-CHANGES.md](./23-DECISIONS-AND-CHANGES.md).
+- **How Claims Are Verified:** Automated cross-reference check ensures every `OQ-XXX` mentioned across `context/` is defined here; confirmed product requirements are cleanly separated from `PROPOSED` technical recommendations and external `OPEN` questions.
+- **Assumptions & Unknowns:** All 17 items (`OQ-001`–`OQ-017`) are explicitly categorised without silent assumptions.
 - **Central Policy:** [19-HALLUCINATION-PREVENTION.md](./19-HALLUCINATION-PREVENTION.md).
 
 ## Related Documents
 
 - [00-CONTEXT-INDEX.md](./00-CONTEXT-INDEX.md)
 - [02-OFFICIAL-PROBLEM-STATEMENT.md](./02-OFFICIAL-PROBLEM-STATEMENT.md)
+- [04-SYSTEM-ARCHITECTURE.md](./04-SYSTEM-ARCHITECTURE.md)
 - [23-DECISIONS-AND-CHANGES.md](./23-DECISIONS-AND-CHANGES.md)

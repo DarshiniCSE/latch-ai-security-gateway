@@ -29,17 +29,17 @@ Serves as the canonical Master Architecture & Implementation Blueprint for LATCH
 | Legacy Foundation Docs | `docs/` | 4 initial docs (`api-contract.md`, `architecture.md`, `task-assignments.md`, `demo-scenarios.md`). |
 | Automated App Tests | `tests/` | `__init__.py` only (zero application tests yet). |
 
-## 3. Existing Decisions, Contradictions & Unresolved Questions
+## 3. Confirmed Product Requirements vs. Technical Decisions & Contradictions
 
-> **Conflict Rule Compliance (APPROVED):** The following contradictions between earlier `context/` documents and the Prompt 0 specification are explicitly surfaced here and logged in [24-OPEN-QUESTIONS.md](./24-OPEN-QUESTIONS.md). **None are silently overwritten without approval.**
+> **Separation Principle (APPROVED):** Product requirements established in Prompt 0 & Prompt 0.5 (multi-tenancy, 12-app Virtual Employee Desktop, multi-role + custom RBAC + temporary delegations, Gemini primary + replaceable provider + mock mode, exact-action-bound approvals + dynamic approver selection, risk-based autonomy) are **CONFIRMED**. Only the **technical implementation designs** (`DEC-011`–`DEC-016`, `OQ-014`–`OQ-017`) await final engineering approval, and external competition details (`OQ-001`, `OQ-002`) remain awaiting official source (non-blocking for internal architecture).
 
-| Conflict ID | Earlier `context/` Spec | New Prompt 0 Spec | Impact & Safest Resolution (`PROPOSED`) |
+| Conflict ID | Earlier `context/` Spec | Confirmed Product Spec (Prompt 0 / 0.5) | Proposed Resolution (`PROPOSED — READY FOR APPROVAL`) |
 | --- | --- | --- | --- |
-| **CON-01 (`OQ-014`)** | `06-ENVIRONMENT-CATALOG.md` & `DEC-005` scoped V1 to **4 environments** (Email, Files, Database, Payments) and marked Browser, Messaging, Calendar, and Code/Terminal as `DEFERRED`. | Targets a **12-application Virtual Employee Desktop** including Calendar, Team Chat, Controlled Browser, CRM, Directory, Tasks/Projects, Knowledge Base, and Developer Workspace. | **Proposed:** Approve phased rollout — Phase 1–3 deliver the core desktop shell + LATCH Agent + Mail + Drive + Finance + Directory; Phase 4 adds CRM, Calendar, Team Chat, Browser, Tasks, Knowledge Base, and Dev Workspace on the same unified data model. |
-| **CON-02 (`OQ-015`)** | `04`, `09`, and `dataset/` v1.0.0 assumed a **single preconfigured enterprise** (`org_001`) without user login/sessions or admin org creation. | Requires **multi-tenant isolation** from day 1 (preconfigured enterprise + admin ability to create/configure new organisations) + individual employee authentication & simultaneous sessions. | **Proposed:** Add `organisation_id` foreign key to every persistent table and require authenticated tenant-scoped session middleware from Phase 1. |
-| **CON-03 (`OQ-016`)** | `03` & `09` assumed single static role per employee (`employee.role_id`) and no delegation workflow. | Requires **multiple roles per employee**, **predefined templates + custom roles**, and **temporary delegated permissions** with start/expiry/early revocation. | **Proposed:** Replace single `employee.role_id` with `employee_roles` join table + `role_permissions` + `delegations` table evaluated dynamically by the policy engine. |
-| **CON-04 (`OQ-017`)** | `dataset/` v1.0.0 covers 4 environments (`52` JSON files, `200` scenarios). | 12 applications require Invoices, Purchase Orders, CRM Leads/Deals, Calendar Events, Team Chat Channels/Messages, Knowledge Base Articles, Projects/Tasks, Dev Repos, and Delegations. | **Proposed:** Preserve `dataset/` v1.0.0 as verified baseline; extend to `dataset/` v2.0.0 deterministically once the expanded schema is approved. |
-| **CON-05 (`OQ-001`)** | `02-OFFICIAL-PROBLEM-STATEMENT.md` lacks verbatim `PS-CYB-02` wording (`UNKNOWN`). | Confirmed official code `PS-CYB-02`, Team `THE LINEAR`, Team Code `COC-020`, but verbatim problem text is still not supplied. | Keep `02-OFFICIAL-PROBLEM-STATEMENT.md` marked `NEEDS REVIEW` until verbatim text is provided. |
+| **CON-01 (`OQ-014`)** | `06-ENVIRONMENT-CATALOG.md` & initial `DEC-005` scoped V1 to 4 environments and marked Browser, Messaging, Calendar, and Code/Terminal `DEFERRED`. | **Confirmed:** 12-application Virtual Employee Desktop sharing coherent stateful data. | **Proposed:** 5-phase rollout — Phase 1–3 deliver Desktop Shell + LATCH Agent + Mail + Drive + Finance + Directory; Phase 4 adds CRM, Calendar, Team Chat, Controlled Browser, Tasks/Projects, Knowledge Base, and Dev Workspace. |
+| **CON-02 (`OQ-015`)** | Earlier `04`, `09`, and `dataset/` v1.0.0 assumed single-tenant `org_001` without login/sessions. | **Confirmed:** Multi-tenant isolation (preconfigured + admin-created orgs) + individual employee auth & simultaneous sessions. | **Proposed:** Approve `DEC-012` (server-side session tokens) & `DEC-013` (row-level `organisation_id` on every table enforced via `TenantContext`). |
+| **CON-03 (`OQ-016`)** | Earlier `09-DATA-MODELS.md` used single `employee.role_id` with no delegation. | **Confirmed:** Multi-role employees, predefined + custom roles, temporary delegated permissions with expiry & revocation. | **Proposed:** Approve `DEC-014` (`employee_roles` join with deny-wins + dynamic UTC-evaluated non-transitive `delegations` table). |
+| **CON-04 (`OQ-017`)** | Verified `dataset/` v1.0.0 covers 4 environments (`52` JSON files, `200` scenarios). | **Confirmed:** Interconnected synthetic data across all 12 desktop apps + planted security scenarios. | **Proposed:** Preserve verified v1.0.0 baseline for Phases 1–3; deterministically extend to `dataset/` v2.0.0 in Phase 4 with full cross-app schemas & validation. |
+| **CON-05 (`OQ-001`)** | `02-OFFICIAL-PROBLEM-STATEMENT.md` lacks verbatim `PS-CYB-02` wording (`UNKNOWN`). | Confirmed code `PS-CYB-02`, Team `THE LINEAR`, Team Code `COC-020`; verbatim text still external. | Leave `02-OFFICIAL-PROBLEM-STATEMENT.md` explicitly marked awaiting official source; **non-blocking** for internal architecture & Phase 1. |
 
 ---
 
@@ -325,10 +325,11 @@ class ModelProvider(Protocol):
 
 ## 15. Approval & Stateful Action Execution Lifecycle (`PROPOSED — REQUIRES APPROVAL`)
 
-### Approval Binding & Anti-Tampering
+### Approval Binding, Dynamic Approver Selection & Anti-Tampering
 Every `approval_request` computes and stores a canonical SHA-256 `action_binding_hash` over:
 `{organisation_id, employee_id, tool, action, canonical_arguments, recipient, amount, target_resource, policy_rule_id}`.
-- Before executing upon human `APPROVE`, the gateway recomputes the hash and verifies: (a) exact hash match, (b) approval is `PENDING` and not expired/revoked, (c) reviewer is authorised (direct role or active non-expired delegation) and is not self-approving, and (d) atomic single-use transition (`PENDING` → `APPROVED`) preventing replay (`409 Conflict`).
+- **Dynamic Approver Selection:** Eligible approvers are resolved dynamically at evaluation time from the same `organisation_id` by matching policy-required approver roles (e.g., `Finance`, `Security Administrator`, or `Manager`) **plus** any active, non-expired, non-revoked `delegations` covering that approval permission—strictly excluding the requesting `employee_id` to prevent self-approval.
+- **Execution Verification:** Before executing upon human `APPROVE`, the gateway recomputes `action_binding_hash` and verifies: (a) exact hash match (any material parameter change invalidates approval), (b) approval is `PENDING` and not expired/revoked, (c) reviewer is currently eligible (direct role or active delegation), and (d) atomic single-use transition (`PENDING` → `APPROVED`) preventing replay (`409 Conflict`).
 
 ### Stateful Payment Lifecycle Example (`PROPOSED`)
 ```mermaid
@@ -394,12 +395,43 @@ Preserves all existing endpoints in [08-API-CONTRACT.md](./08-API-CONTRACT.md) (
 
 ---
 
-## 20. Phased Implementation Roadmap & Dependencies (`PROPOSED — REQUIRES APPROVAL`)
+## 20. Phased Implementation Roadmap, Dependency Map & Shared Contracts (`PROPOSED — REQUIRES APPROVAL`)
+
+### Module Dependency Map
+
+```mermaid
+flowchart LR
+    Core["Phase 1: core/ + models/ + schemas/"] --> Auth["Phase 1: auth/ + tenants/ + rbac/"]
+    Auth --> GW["Phase 2: gateway/ + policies/"]
+    Auth --> Aud["Phase 2: approvals/ + audit/"]
+    GW --> Aud
+    GW --> Tools["Phase 3: tools/ (Protected Registry)"]
+    Tools --> CoreApps["Phase 3: Core 4 Apps (Mail, Drive, Finance, Directory)"]
+    GW --> Agent["Phase 3: agent/ (Orchestrator + Gemini/Mock Provider)"]
+    CoreApps --> Desktop["Phase 3: Desktop Shell + LATCH Agent App"]
+    Agent --> Desktop
+    CoreApps --> ExtApps["Phase 4: Extended 7 Apps (CRM, Calendar, Chat, Browser, Tasks, KB, Dev)"]
+    ExtApps --> DataV2["Phase 4: dataset/ v2.0.0"]
+    Desktop --> Hardening["Phase 5: 200+ Scenario Harness, SEC-01..19 & UI Audit"]
+    DataV2 --> Hardening
+```
+
+### Shared Cross-App Data Contracts (`PROPOSED`)
+
+| Cross-App Link | Shared Identifier / Contract | State Consistency Guarantee |
+| --- | --- | --- |
+| Mail ↔ Drive | `email_attachments.file_id → drive_files.file_id` | Attachment inspection and Drive access enforce identical sensitivity classification. |
+| Mail ↔ Finance | `finance_invoices.email_id → emails.email_id` & `finance_invoices.po_id → purchase_orders.po_id` | Agent can trace an emailed invoice directly to its Finance record and verify against its PO. |
+| Finance ↔ Approvals ↔ Audit | `payment_requests.approval_id → approval_requests.approval_id → audit_events.approval_id` | Payment transitions `Awaiting Approval → Approved → Processing → Processed` only after verified hash-bound approval. |
+| Directory ↔ All 11 Apps | `employees.employee_id` + `departments.department_id` + `organisation_id` | Calendar attendees, CRM account managers, Task assignees, Chat members, and Drive owners all resolve to real tenant-scoped employees. |
+| Browser / Mail / Drive ↔ Security Centre | `advisory_signals` + `security_events` + `audit_events` | Untrusted content from simulated Browser pages, Mail, or Drive feeds advisory signals while deterministic policy rules govern execution. |
+
+### 5-Phase Implementation Sequence
 
 | Phase | Modules | Key Deliverables | Depends On |
 | --- | --- | --- | --- |
-| **Phase 1: Core Platform & Multi-Tenant Foundation** | `core/`, `models/`, `schemas/`, `auth/`, `tenants/`, `rbac/` | Tenant-scoped SQLite schema, login & simultaneous sessions, predefined + custom roles, delegations with expiry, dataset loader. | Approval of `DEC-011`–`DEC-014` & `OQ-007` |
-| **Phase 2: Security Gateway, Policy, Approvals & Audit** | `gateway/`, `policies/`, `approvals/`, `audit/` | Non-bypassable `/api/v1/gateway/execute`, deterministic policy engine, parameter-bound approval workflow, append-only audit log, `SEC-01`–`SEC-19` tests. | Phase 1 + Approval of `DEC-007`, `DEC-016` |
+| **Phase 1: Core Platform & Multi-Tenant Foundation** | `core/`, `models/`, `schemas/`, `auth/`, `tenants/`, `rbac/` | Tenant-scoped SQLite schema, login & simultaneous sessions, predefined + custom roles, delegations with expiry, `dataset/` v1.0.0 loader. | Approval of `DEC-011`–`DEC-014` & `OQ-007` |
+| **Phase 2: Security Gateway, Policy, Approvals & Audit** | `gateway/`, `policies/`, `approvals/`, `audit/` | Non-bypassable `/api/v1/gateway/execute`, deterministic policy engine, dynamic approver selection, parameter-bound approval workflow, append-only audit log, `SEC-01`–`SEC-19` tests. | Phase 1 + Approval of `DEC-007`, `DEC-016` |
 | **Phase 3: Core Enterprise Apps, LATCH Agent & Desktop Shell** | `apps/` (Mail, Drive, Finance, Directory), `tools/`, `agent/`, `frontend/` Desktop Shell + LATCH Agent App | Virtual Employee Desktop shell, LATCH Agent (all 6 sections), Gemini + Mock `ModelProvider`, end-to-end invoice/PO/payment + prompt-injection demos. | Phase 2 + Approval of `DEC-015` |
 | **Phase 4: Extended Desktop Apps & Dataset v2** | `apps/` (CRM, Calendar, Team Chat, Browser, Tasks, KB, Dev Workspace), `dataset/` v2.0.0 | Remaining 7 integrated desktop apps sharing unified DB models, controlled simulated browser with web injection traps, expanded dataset & 200+ scenario harness. | Phase 3 + Approval of `OQ-014`, `OQ-017` |
 | **Phase 5: Security Hardening, UI Polish & Demo Readiness** | `tests/`, `frontend/`, `docs/` | Full 200-scenario evaluation pass, `18-AI-SLOP-AVOIDANCE-500.md` UI audit, multi-session live demo rehearsal, clean reset script. | Phase 4 |
